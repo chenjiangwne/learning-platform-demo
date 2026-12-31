@@ -1,753 +1,1534 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自主学习平台 · 演示版</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI伴学小程序</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#26303d;background:#f3f6fb}
-button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit;font-size:15px}
-.btn{border:0;border-radius:12px;padding:10px 18px;font-size:15px;font-weight:600;background:#2563eb;color:#fff}
-.btn:hover{filter:brightness(1.08)}.btn.ghost{background:#fff;color:#334155;border:1px solid #cbd5e1}
-.btn.orange{background:linear-gradient(135deg,#f59e0b,#f97316)}.btn.small{padding:7px 13px;font-size:14px;border-radius:10px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(30,50,90,.08);padding:20px}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#2b2118}
-.logo .mark{width:36px;height:36px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.logo .mark svg{width:24px;height:24px}
-.mark.orange{background:linear-gradient(135deg,#fbbf24,#f97316)}
-.mark.blue{background:linear-gradient(135deg,#38bdf8,#4f46e5)}
-/* home */
-#homeView{min-height:100vh;background:linear-gradient(160deg,#fff7e8,#ffe9d2 55%,#ffdcc0);padding:26px 18px 50px}
-.homeWrap{max-width:1120px;margin:0 auto}
-.homeGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:26px}
-.homeGrid h1{font-size:42px;line-height:1.2;margin:14px 0 10px;color:#3a2410}
-.sub{color:#7a5a3a;font-size:16px;line-height:1.7}
-.enterCard{margin-top:22px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border-radius:20px;padding:26px;cursor:pointer;box-shadow:0 12px 28px rgba(249,115,22,.35)}
-.enterCard h2{margin:0 0 6px;font-size:26px}.enterCard p{margin:0;opacity:.92}
-.stack{display:flex;flex-direction:column;gap:18px}
-.stack h3,.card h3{margin:0 0 12px;font-size:17px}
-.feat{list-style:none;margin:0;padding:0;line-height:2;color:#475569;font-size:15px}
-.feat li::before{content:"✓ ";color:#f97316;font-weight:800}
-.labStage{height:150px;border-radius:14px;background:linear-gradient(180deg,#e0f2fe,#f0f9ff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:15px;color:#075985;padding:12px;text-align:center}
-.labStage .big{font-size:44px}
-.dots{text-align:center;margin-top:10px}.dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fed7aa;margin:0 4px;cursor:pointer}.dots span.on{background:#f97316}
-.muted{color:#94a3b8;font-size:13px}.small{font-size:14px;color:#64748b;line-height:1.7}
-/* platform */
-#appView{display:none;min-height:100vh}
-.topbar{background:linear-gradient(90deg,#0b2a5b,#123f7d);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.topbar .logo{color:#fff}.topbar .tag{font-size:13px;opacity:.85;margin-left:4px}
-.topBtns{display:flex;flex-wrap:wrap;gap:8px}
-.topBtns button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 13px;font-size:14px}
-.layout{display:grid;grid-template-columns:190px minmax(0,960px) 190px;gap:16px;justify-content:center;padding:18px 14px 60px;align-items:start}
-.wall{position:sticky;top:16px}
-.wall h4{margin:2px 0 12px;font-size:15px;color:#334155}
-.ach{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 3px 12px rgba(30,50,90,.07);opacity:.55}
-.ach.got{opacity:1;border:1.5px solid #fbbf24;background:#fffbeb}
-.ach .nm{font-weight:700;font-size:14px}.ach .lv{font-size:12px;color:#b45309}
-.bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:7px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);border-radius:99px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.tab{border:1.5px solid #cbd5e1;background:#fff;border-radius:14px;padding:12px 20px;font-size:16px;font-weight:700;color:#475569}
-.tab.on{background:#2563eb;color:#fff;border-color:#2563eb}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.subjCard{cursor:pointer;transition:transform .12s}.subjCard:hover{transform:translateY(-2px)}
-.subjHead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.subjIcon{width:46px;height:46px;border-radius:13px;color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
-select,input[type=text],input[type=password],textarea{border:1.5px solid #cbd5e1;border-radius:10px;padding:9px 12px;background:#fff;max-width:100%}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#e0e7ff;color:#3730a3}
-.badge.weak{background:#fee2e2;color:#991b1b}.badge.ok{background:#dcfce7;color:#166534}.badge.mid{background:#fef3c7;color:#92400e}
-.steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin:14px 0}
-.step{flex:none;border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:9px 14px;font-weight:700;color:#475569;font-size:14px}
-.step.on{background:#0b2a5b;color:#fff;border-color:#0b2a5b}
-.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 16px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;font-size:16px}
-.opt.sel{border-color:#2563eb;background:#eff6ff}
-.opt.right{border-color:#16a34a;background:#f0fdf4}.opt.wrong{border-color:#dc2626;background:#fef2f2}
-.qstem{font-size:18px;line-height:1.65;margin:12px 0}
-.feedback{border-radius:13px;padding:14px 16px;margin:14px 0;line-height:1.7}
-.feedback.ok{background:#f0fdf4;border:1px solid #86efac}.feedback.no{background:#fef2f2;border:1px solid #fca5a5}
-.kpRow{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #eef2f7;flex-wrap:wrap}
-.kpRow .grow{flex:1;min-width:150px}
-.modalBg{display:none;position:fixed;inset:0;background:rgba(15,25,45,.55);z-index:60;align-items:center;justify-content:center;padding:16px}
-.modalBg.show{display:flex}
-.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:24px}
-.modal h3{margin-top:0}
-.modal .x{float:right;border:0;background:#f1f5f9;border-radius:50%;width:32px;height:32px;font-size:16px}
-#aiFab{position:fixed;left:16px;top:110px;z-index:50;width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,#38bdf8,#4f46e5);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(37,99,235,.4);cursor:grab}
-#pet{position:fixed;right:16px;bottom:18px;z-index:50;text-align:center;cursor:grab;user-select:none}
-#pet .face{width:62px;height:62px;border-radius:50%;background:#fff7e8;border:2px solid #fed7aa;font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.15)}
-#pet .bubble{background:#fff;border-radius:12px;padding:7px 11px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);margin-bottom:6px;max-width:170px}
-.wordRow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:11px 0;border-bottom:1px solid #eef2f7;align-items:center}
-.book{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid #e2e8f0;border-radius:14px;overflow:hidden}
-.book>div{padding:18px;line-height:1.8}.book>div:first-child{background:#fffbeb;border-right:1px solid #fde68a}
-.scoreBig{font-size:52px;font-weight:900;color:#2563eb}
-@media(max-width:1180px){.layout{grid-template-columns:minmax(0,960px)}.wall{position:static}.walls{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
-@media(max-width:760px){.homeGrid{grid-template-columns:1fr}.homeGrid h1{font-size:32px}.walls{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book>div:first-child{border-right:0;border-bottom:1px solid #fde68a}#aiFab{top:auto;bottom:96px}}
+:root{
+  --bg:#f4f4fa;--card:#fff;--ink:#191927;--mut:#66677a;--line:#e4e4f0;
+  --pri:#4f46e5;--pri2:#6d64f0;--pri-soft:#eceaff;--ok:#0e9f6e;--okbg:#e6f7f0;
+  --bad:#e5484d;--badbg:#fdecec;--warn:#b7791f;--warnbg:#fdf3d7;--paper:#fffdf7;
+  --shadow:0 6px 24px rgba(35,30,90,.08);--r:16px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#12121c;--card:#1c1c2b;--ink:#f0f0f8;--mut:#a2a3b8;--line:#2e2e44;
+  --pri-soft:#2a2760;--okbg:#123528;--badbg:#3d1a1e;--warnbg:#3a3013;--shadow:0 6px 24px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+a{color:var(--pri)}
+/* header */
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--pri);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px}
+.top b{font-size:16px;display:block;line-height:1.2}
+.top span{font-size:12px;color:var(--mut)}
+.top .tag{margin-left:auto;font-size:12px;color:var(--pri);background:var(--pri-soft);padding:5px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
+/* hero */
+.hero{background:linear-gradient(135deg,#4338ca,#6d64f0);color:#fff;border-radius:20px;padding:22px 20px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,5.4vw,34px);line-height:1.25;font-weight:900}
+.hero p{margin:0;opacity:.92;font-size:14.5px;line-height:1.65;max-width:640px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hstat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 13px;font-size:12.5px}
+.hstat b{display:block;font-size:18px}
+/* module grid */
+.sec-t{font-size:17px;font-weight:900;margin:24px 2px 4px}
+.sec-s{font-size:13px;color:var(--mut);margin:0 2px 12px;line-height:1.6}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(min-width:760px){.mods{grid-template-columns:repeat(3,1fr)}}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;text-align:left;color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.mod:hover{border-color:var(--pri2)}
+.mod:active{transform:scale(.985)}
+.mod .ic{width:40px;height:40px;border-radius:12px;background:var(--pri-soft);display:grid;place-items:center}
+.mod .ic svg{width:21px;height:21px;stroke:var(--pri)}
+.mod b{font-size:15.5px}
+.mod span{font-size:12.5px;color:var(--mut);line-height:1.55}
+.mod .go{margin-top:auto;font-size:12.5px;color:var(--pri);font-weight:700;padding-top:4px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--warnbg);color:var(--warn);vertical-align:2px;margin-left:6px}
+.badge.p{background:var(--pri-soft);color:var(--pri)}
+/* generic card / buttons */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--shadow);margin-bottom:13px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:13px;color:var(--mut);line-height:1.65;margin:0 0 12px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14.5px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--pri-soft);color:var(--pri)}
+.btn.plain{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.sm{padding:8px 14px;font-size:13.5px;min-height:38px}
+.btn:disabled{opacity:.45;cursor:default}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:500}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+/* views */
+.view{display:none}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}.scanline{animation:none!important}}
+.vhead{display:flex;align-items:center;gap:10px;margin:4px 0 12px;flex-wrap:wrap}
+.vhead h2{margin:0;font-size:20px;font-weight:900}
+.back{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:8px 13px;font-weight:700;font-size:13.5px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:500;min-height:36px}
+.pill.on{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:700}
+/* paper */
+.paper{background:var(--paper);color:#26241d;border:1px solid #e8e2cf;border-radius:10px;padding:18px 16px;position:relative;box-shadow:0 10px 28px rgba(60,50,10,.13)}
+.paper h4{margin:0;text-align:center;font-size:16px;letter-spacing:.06em}
+.paper .meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#7a7462;border-bottom:1.5px solid #ddd6bd;padding:8px 0 10px;margin-bottom:12px;flex-wrap:wrap}
+.qr{width:58px;height:58px;flex:none;border:1.5px solid #333;padding:4px;background:#fff}
+.qr i{display:block;width:100%;height:100%}
+.phead{display:flex;gap:12px;align-items:flex-start}
+.phead .grow{flex:1}
+.ansbox{border:1.5px dashed #b9b294;border-radius:8px;min-height:44px;padding:8px 12px;margin:6px 0 14px;background:rgba(255,255,255,.55);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ansbox .lbl{font-size:11px;color:#9a937a}
+.hand{font-family:"Ma Shan Zheng","KaiTi","STKaiti",cursive;color:#1d3fae;font-size:21px;transform:rotate(-1.2deg);display:inline-block;line-height:1.35}
+.hand.red{color:#c22}
+.qtext{font-size:14.5px;line-height:1.7;margin:10px 0 2px}
+.qtext b{color:#4f46e5}
+.opts{font-size:13.5px;color:#55503e;display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 2px}
+/* scan */
+.scanwrap{position:relative;overflow:hidden;border-radius:10px}
+.scanline{position:absolute;left:0;right:0;height:56px;top:-60px;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(79,70,229,.28) 55%,rgba(79,70,229,.85) 92%,#4f46e5);display:none}
+.scanning .scanline{display:block;animation:scan 1.5s ease-in-out 2}
+@keyframes scan{0%{top:-60px}50%{top:calc(100% - 10px)}100%{top:-60px}}
+.corner{position:absolute;width:26px;height:26px;border:3px solid var(--pri);z-index:2;display:none}
+.scanning .corner{display:block}
+.c-tl{top:6px;left:6px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.c-tr{top:6px;right:6px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.c-bl{bottom:6px;left:6px;border-right:0;border-top:0;border-radius:0 0 0 8px}
+.c-br{bottom:6px;right:6px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+/* grading rows */
+.grow-item{border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:10px;background:var(--card);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.grow-item.show{opacity:1;transform:none}
+.grow-item.ok{border-color:#bfe8d6}.grow-item.bad{border-color:#f5c6c8}.grow-item.warn{border-color:#ecd28a;background:var(--warnbg)}
+.gtop{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;flex:none}
+.mark.ok{background:var(--okbg);color:var(--ok)}.mark.bad{background:var(--badbg);color:var(--bad)}.mark.warn{background:#f7e3a1;color:var(--warn)}
+.gtop b{font-size:14.5px}
+.ktag{font-size:11.5px;background:var(--pri-soft);color:var(--pri);padding:2px 9px;border-radius:99px;font-weight:700}
+.etag{font-size:11.5px;background:var(--badbg);color:var(--bad);padding:2px 9px;border-radius:99px;font-weight:700}
+.conf{margin-left:auto;font-size:12px;color:var(--mut)}
+.gbody{font-size:13.5px;line-height:1.75;color:var(--mut);margin-top:7px}
+.gbody b{color:var(--ink)}
+/* bars */
+.bar-row{display:grid;grid-template-columns:92px 1fr 44px;align-items:center;gap:10px;font-size:13.5px;margin:9px 0}
+.bar{height:11px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--pri);width:0;transition:width .8s ease}
+.bar i.low{background:var(--bad)}.bar i.mid{background:#e8a13a}.bar i.good{background:var(--ok)}
+.bar-row .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+/* lists */
+.rowitem{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65}
+.rowitem:last-child{border-bottom:0}
+.rowitem .n{width:23px;height:23px;border-radius:7px;background:var(--pri-soft);color:var(--pri);font-weight:900;font-size:12.5px;display:grid;place-items:center;flex:none;margin-top:1px}
+.rowitem small{display:block;color:var(--mut);font-size:12.5px}
+.score-big{font-size:44px;font-weight:900;color:var(--pri);line-height:1}
+.score-big small{font-size:15px;color:var(--mut);font-weight:500}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--pri-soft);border-radius:13px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--pri)}
+.stat span{font-size:12px;color:var(--mut)}
+/* essay */
+.essay{font-size:15.5px;line-height:2.05;background:var(--paper);color:#2b2921;border:1px solid #e8e2cf;border-radius:10px;padding:18px}
+.essay.en{line-height:1.95}
+.essay .err{background:#fde3e4;border-bottom:2px solid var(--bad);border-radius:3px;padding:0 2px;cursor:pointer}
+.essay .err.good{background:#e2f5ec;border-bottom-color:var(--ok)}
+.note{font-size:13.5px;line-height:1.7;padding:10px 12px;border-radius:11px;background:var(--badbg);margin:8px 0;display:none}
+.note.show{display:block}
+.note b{color:var(--bad)}
+/* phone */
+.phone{max-width:360px;margin:0 auto;background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:16px;box-shadow:var(--shadow)}
+.phone .notch{width:86px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 14px}
+.wx-head{display:flex;gap:9px;align-items:center;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.wx-head b{font-size:14.5px;display:block}.wx-head span{font-size:12px;color:var(--mut)}
+/* checkbox knowledge */
+.kcheck{display:flex;gap:10px;flex-wrap:wrap}
+.kcheck label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:11px 15px;font-size:14px;font-weight:500;cursor:pointer;min-height:46px;background:var(--card)}
+.kcheck label:has(input:checked){border-color:var(--pri);background:var(--pri-soft);color:var(--pri);font-weight:700}
+.kcheck input{width:18px;height:18px;accent-color:var(--pri);margin:0}
+/* quiz */
+.quiz-q{font-size:15px;font-weight:700;margin:16px 0 9px;line-height:1.6}
+.quiz-q:first-child{margin-top:2px}
+.opts2{display:grid;gap:8px}
+@media(min-width:640px){.opts2{grid-template-columns:repeat(3,1fr)}}
+.opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 13px;font-size:13.5px;text-align:left;line-height:1.5}
+.opt.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri);font-weight:700}
+/* compare */
+.cmp{margin:13px 0}
+.cmp .lbl{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+.cmp .lbl b{font-variant-numeric:tabular-nums}
+.cmp .bar{height:16px}
+input[type=range]{width:100%;accent-color:var(--pri);height:36px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#1d1d2e;color:#fff;padding:12px 19px;border-radius:13px;font-size:14px;z-index:50;transition:transform .3s;box-shadow:0 12px 32px rgba(0,0,0,.3);max-width:88vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.hidden{display:none!important}
+.stepdots{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);flex-wrap:wrap;margin-bottom:12px}
+.stepdots b{color:var(--pri)}
+.foot{text-align:center;font-size:12.5px;color:var(--mut);line-height:1.8;margin-top:30px;padding:0 10px}
+.two{display:grid;gap:13px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr}.two .card{margin-bottom:0}}
+.radarwrap{display:flex;justify-content:center;padding:6px 0}
+.legend{display:flex;gap:16px;justify-content:center;font-size:13px;flex-wrap:wrap}
+.legend b{color:var(--pri)}
+/* chain + recruit/renew */
+.chain{display:grid;gap:10px;margin-top:14px}
+@media(min-width:760px){.chain{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}}
+.stage{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;color:var(--ink);box-shadow:var(--shadow);width:100%}
+.stage:hover{border-color:var(--pri2)}
+.stage .ph{font-size:12px;font-weight:900;color:var(--pri);letter-spacing:.08em}
+.stage b{display:block;font-size:18px;margin:4px 0 6px}
+.stage span{font-size:13px;color:var(--mut);line-height:1.65;display:block}
+.stage .go{color:var(--pri);font-weight:700;font-size:13px;margin-top:9px}
+.chain-arrow{display:grid;place-items:center;color:var(--pri);font-size:22px;font-weight:900;pointer-events:none}
+@media(max-width:759px){.chain-arrow{transform:rotate(90deg);height:22px}}
+.frow{display:grid;grid-template-columns:86px 1fr 92px;gap:10px;align-items:center;margin:10px 0;font-size:13.5px}
+.frow .bar{height:20px}.frow .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.lead{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lead:last-child{border-bottom:0}
+.lead .who{flex:1;min-width:150px}.lead .who b{font-size:14.5px}.lead .who small{display:block;color:var(--mut);font-size:12.5px;line-height:1.55}
+.st{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--pri-soft);color:var(--pri);white-space:nowrap}
+.st.done{background:var(--okbg);color:var(--ok)}.st.warnst{background:var(--warnbg);color:var(--warn)}
+.sharecard{background:linear-gradient(150deg,#4338ca,#7c6cf5);color:#fff;border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.sharecard h4{margin:0 0 4px;font-size:19px}.sharecard p{margin:0;font-size:13px;opacity:.92;line-height:1.65}
+.sharecard .bar{background:rgba(255,255,255,.25)}.sharecard .bar i{background:#fff}
+.sharecard .bar-row{color:#fff}
+.txtin{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink);min-height:46px}
+.qrbig{width:132px;height:132px;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:#fff;margin:0 auto}
+.pushmock{max-width:360px;margin:12px auto 0;background:#1d1d2e;color:#fff;border-radius:16px;padding:13px 15px;font-size:13.5px;line-height:1.65;box-shadow:var(--shadow)}
+.pushmock b{display:block;font-size:13px;opacity:.75;margin-bottom:2px}
+.cmp2{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.cmp2 .bar{height:9px}
+/* hero name */
+.hero .hero-name{font-size:clamp(26px,6vw,38px)}
+.hero .hero-tag{font-size:clamp(16px,3.6vw,20px);font-weight:700;opacity:1;margin:0 0 8px;line-height:1.45}
+/* faq */
+.faq{display:grid;gap:10px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.faq-item.open{border-color:var(--pri2)}
+.faq-q{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:0;color:var(--ink);padding:15px 16px;font-size:15px;font-weight:700;line-height:1.55}
+.faq-q .qn{width:26px;height:26px;border-radius:8px;background:var(--pri-soft);color:var(--pri);font-size:12.5px;font-weight:900;display:grid;place-items:center;flex:none}
+.faq-q .chev{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;font-size:15px;font-weight:900;transition:transform .25s}
+.faq-item.open .faq-q .chev{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 16px 16px 53px;font-size:14px;line-height:1.8;color:var(--mut)}
+.faq-item.open .faq-a{display:block;animation:fade .25s ease}
+.faq-a p{margin:0 0 8px}.faq-a p:last-child{margin-bottom:0}
+.faq-a b{color:var(--ink)}
+.faq-a ul{margin:4px 0 8px;padding-left:19px}.faq-a li{margin:3px 0}
+@media(max-width:560px){.faq-a{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){.faq-item.open .faq-a{animation:none}.faq-q .chev{transition:none}}
+/* ops modules */
+.ledger-row{width:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:10px;color:var(--ink)}
+.ledger-row.on{border-color:var(--pri);background:var(--pri-soft)}
+.ledger-row b{font-size:15px}.ledger-row small{display:block;color:var(--mut);font-size:12.5px;line-height:1.55}
+.ledger-nums{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto;font-size:12.5px;color:var(--mut);text-align:center}
+.ledger-nums b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.risk{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.risk.high{background:var(--badbg);color:var(--bad)}.risk.mid{background:var(--warnbg);color:var(--warn)}.risk.low{background:var(--okbg);color:var(--ok)}
+.sig{display:inline-block;font-size:12px;background:var(--warnbg);color:var(--warn);padding:3px 9px;border-radius:99px;font-weight:700;margin:2px 4px 2px 0}
+.sig.bad{background:var(--badbg);color:var(--bad)}
+.gauge{height:18px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.gauge i{display:block;height:100%;border-radius:99px;background:var(--ok);width:0;transition:width .8s ease}
+.gauge i.warnbar{background:#e8a13a}
+.codebox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--pri-soft);border-radius:13px;padding:14px}
+.codebox .code{font-size:24px;font-weight:900;letter-spacing:.14em;color:var(--pri);font-variant-numeric:tabular-nums}
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:18px}
+.timeline .titem{position:relative;padding:8px 0;font-size:13.5px;line-height:1.7;color:var(--mut)}
+.timeline .titem::before{content:"";position:absolute;left:-24px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.timeline b{color:var(--ink)}
+.seat-row{display:grid;grid-template-columns:118px 1fr 86px;gap:10px;align-items:center;font-size:13.5px;margin:11px 0}
+.seat-row .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.seat-row{grid-template-columns:96px 1fr 74px}.ledger-nums{margin-left:0}}
+
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<!-- ===== 首页 ===== -->
-<div id="homeView">
- <div class="homeWrap">
-  <span class="logo"><span class="mark orange" data-star></span>自主学习平台</span>
-  <div class="homeGrid">
-   <div>
-    <h1>先摸底，再补基础<br>哪里弱，补哪里</h1>
-    <p class="sub">给中小学生的自主学习角：选好地区和年级，先做一轮摸底测试，系统按知识点画出掌握度地图，再一步步学、练、测，错题自动收进错题集。</p>
-    <div class="enterCard" onclick="enterApp()">
-      <h2>进入学习平台 →</h2>
-      <p>免登录先体验，学习进度存在这台设备上</p>
-    </div>
-    <div class="card" style="margin-top:18px">
-      <h3>使用说明</h3>
-      <p class="small">1. 选地区，自动匹配教材版本；选学期，点一门科目。<br>
-      2. 先做「摸底测试」交卷，看诊断报告和掌握度地图。<br>
-      3. 按薄弱知识点学习，再做变式练习和基础测试卷。<br>
-      4. 错题会自动收录，重做答对就标记已掌握。</p>
-      <p class="muted" id="homeStats"></p>
-    </div>
-   </div>
-   <div class="stack">
-    <div class="card"><h3>平台功能简介</h3>
-      <ul class="feat">
-        <li>按年级学习 · 地区自动配教材版本</li>
-        <li>综合补习 · 小学到高中四学段</li>
-        <li>英语专项 · 默写 / 读书 / 背诵</li>
-        <li>摸底诊断 → 掌握度地图 → 错题闭环</li>
-        <li>成就墙 · AI 老师（自带 Key 接入）</li>
-      </ul>
-    </div>
-    <div class="card"><h3>最新更新日志</h3>
-      <p class="small"><b>v1.2</b> 英语默写判分与朗读上线<br><b>v1.1</b> 错题集支持重做与标记已掌握<br><b>v1.0</b> 摸底诊断与掌握度地图发布</p>
-    </div>
-    <div class="card"><h3>内容介绍 · 模拟实验室</h3>
-      <div class="labStage" id="labStage"></div>
-      <div class="dots" id="labDots"></div>
-      <p class="small" style="text-align:center">物理小实验可以拖动调节，边玩边理解概念</p>
-    </div>
-   </div>
-  </div>
-  <p class="muted" style="text-align:center;margin-top:34px">演示版 · 题库与讲解为示例内容 · 免费体验</p>
- </div>
-</div>
+<header class="top">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 1c.9 6.2 2.6 8.9 11 11-8.4 2.1-10.1 4.8-11 11-.9-6.2-2.6-8.9-11-11C9.4 9.9 11.1 7.2 12 1z"/></svg></div>
+  <div><b>AI伴学小程序</b><span>四角星芒工作室出品 · 机构演示工作台</span></div>
+  <span class="tag">演示版</span>
+</header>
 
-<!-- ===== 学习平台 ===== -->
-<div id="appView">
- <div class="topbar">
-  <div><span class="logo"><span class="mark blue" data-star></span>自主学习平台</span><span class="tag">补基础 · 演示版</span></div>
-  <div class="topBtns">
-    <button onclick="openModal('logModal')">更新日志</button>
-    <button onclick="openModal('contactModal')">联系作者</button>
-    <button onclick="restartAll()">重新开始</button>
-    <button onclick="goHome()">回首页</button>
-    <button id="loginBtn" onclick="openModal('loginModal')">登录 / 注册</button>
+<!-- ============ HOME ============ -->
+<main class="view on" id="view-home">
+  <section class="hero">
+    <h1 class="hero-name">AI伴学小程序</h1>
+    <p class="hero-tag">孩子照常在纸上写，系统在背后批改、分析、汇报</p>
+    <p>给托管 / 自习室 / 中小机构的纸质作业智能批改与学情系统。不换孩子的习惯，不抢机构的品牌——老师省下批改时间，家长每周看得见进步。</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>3 分钟</b>整班作业自动批完</div>
+      <div class="hstat"><b>只看标黄题</b>拿不准的才转老师复核</div>
+      <div class="hstat"><b>一人一画像</b>薄弱点越攒越准</div>
+    </div>
+  </section>
+
+  <h2 class="sec-t">完整链路：课前招生 → 课中批改学情 → 课后家长续费</h2>
+  <p class="sec-s">不只是批改工具。课前用免费诊断把家长引进来，课中纸质作业批改攒学情数据，课后用周报和成长报告让家长自己决定续费。点任意一段进去体验。</p>
+  <div class="chain">
+    <button class="stage" data-go="recruit"><span class="ph">课前 · 招生</span><b>扫码免费诊断</b><span>家长扫码答 3 题出漏洞报告 → 自动进试听跟进名单 → 漏斗看转化。先给证据，再谈报名。</span><span class="go">体验招生模块 →</span></button>
+    <div class="chain-arrow" aria-hidden="true">→</div>
+    <button class="stage" data-go="hw"><span class="ph">课中 · 批改与学情</span><b>纸上写，系统批</b><span>组卷打印、拍照自动批改、错题归档、薄弱点画像。老师只看标黄题，数据越攒越准。</span><span class="go">体验批改模块 →</span></button>
+    <div class="chain-arrow" aria-hidden="true">→</div>
+    <button class="stage" data-go="renew"><span class="ph">课后 · 家长端续费</span><b>周报 + 成长报告</b><span>每周周报看进步，到期前预警名单 + 学期成长对比，续费谈判拿数据说话，不靠老师硬扛。</span><span class="go">体验续费模块 →</span></button>
   </div>
- </div>
- <div class="layout">
-  <div class="walls" id="wallLeftWrap"><div class="wall card"><h4>🏆 成长成就</h4><div id="wallLeft"></div></div></div>
-  <main id="mainCol">
-    <div class="card">
-      <h2 style="margin:0 0 6px">今天想学哪一科？</h2>
-      <p class="small" style="margin:0">先体验，进度存在本机，刷新不丢。登录后可同步到云端（演示版为本机账号）。</p>
-      <div class="tabs">
-        <button class="tab on" data-entry="grade" onclick="setEntry('grade')">按年级学习</button>
-        <button class="tab" data-entry="general" onclick="setEntry('general')">综合补习</button>
-        <button class="tab" data-entry="english" onclick="setEntry('english')">英语专项</button>
+
+  <h2 class="sec-t">九大模块 · 全链路演示</h2>
+  <p class="sec-s">点任意模块进去体验完整流程。学生、成绩、报告均为演示虚构数据。</p>
+  <div class="mods" id="modGrid"></div>
+
+  <h2 class="sec-t">机构运营 · 老板每天盯的四本账</h2>
+  <p class="sec-s">批改解决的是教学，运营决定机构能不能活下去：课时钱算得清、要走的孩子提前发现、老师变动学生不流失、老家长愿意带新家长。下面四个模块都是能点开操作的演示。</p>
+  <div class="mods" id="opsGrid"></div>
+
+  <h2 class="sec-t">机构视角：省下的时间</h2>
+  <p class="sec-s">拖动滑杆，按你一个班的人数算一笔账（每份作业的批改用时）。</p>
+  <section class="card">
+    <div class="cmp"><div class="lbl"><span>班级人数</span><b><span id="clsN">30</span> 人</b></div>
+      <input type="range" id="clsRange" min="10" max="80" value="30" step="5" aria-label="班级人数"></div>
+    <div class="cmp"><div class="lbl"><span>老师手工批改 + 登记</span><b id="manualT">约 40 分钟</b></div>
+      <div class="bar"><i id="manualBar" style="background:#e8a13a"></i></div></div>
+    <div class="cmp"><div class="lbl"><span>系统批改 + 老师复核标黄题</span><b id="sysT">约 8 分钟</b></div>
+      <div class="bar"><i id="sysBar" style="background:var(--ok)"></i></div></div>
+    <div class="statgrid">
+      <div class="stat"><b id="saveOnce">32 分钟</b><span>每份作业省下</span></div>
+      <div class="stat"><b id="saveWeek">2.7 小时</b><span>每周 5 份累计省</span></div>
+      <div class="stat"><b id="capacity">约 50 人</b><span>一位老师可管学生</span></div>
+    </div>
+    <p class="sub" style="margin:0">省下的时间还给老师做一对一跟进——这才是家长续费时真正买的东西。</p>
+  </section>
+
+  <section class="card">
+    <h3>满班率一览 · 哪个班还有空位</h3>
+    <p class="sub">教室和老师的时间已经付了钱，空着的座位就是白白漏掉的收入。低于七成的班标出来，招生先往这些时段推（演示数据）。</p>
+    <div id="seatBox"></div>
+    <div class="statgrid">
+      <div class="stat"><b>94 / 122</b><span>在读 / 总容量</span></div>
+      <div class="stat"><b>77%</b><span>整体满班率</span></div>
+      <div class="stat"><b>28 个</b><span>可招空位</span></div>
+    </div>
+    <p class="sub" style="margin:0">周五晚托 B 班只坐了六成——把扫码诊断的海报和试听名额优先给这个时段，补满 6 个孩子，房租分摊立刻不一样。</p>
+    <div class="btnrow" style="margin-top:12px"><button class="btn sm" data-go="recruit">去招生模块填空位</button><button class="btn sm ghost" data-go="referral">让老家长帮忙带人</button></div>
+  </section>
+
+  <h2 class="sec-t">常见问题 FAQ</h2>
+  <p class="sec-s">机构、老师、家长最常问的都在这里。点开任意一条，看看机构、老师和家长在实际使用中会遇到什么。</p>
+  <div class="faq" id="faqList">
+    <div class="faq-item open">
+      <button class="faq-q" aria-expanded="true"><span class="qn">1</span><span>和松鼠AI比，差别到底在哪？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>想象一位家长走进店里：走学习机那条路，通常先要考虑买设备、选课程包，店里还要腾地方摆机器、挂对方的招牌。走我们这条路，孩子还是坐在原来的教室里写纸质作业，机构用现有的打印机和手机就能跑起来。</p>
+        <ul>
+          <li><b>投入方式不同</b>：不用先囤一屋子硬件，也不用为了卖机器改变原来的上课方式。</li>
+          <li><b>招牌和学生还是机构的</b>：家长看到的是机构自己的名字，孩子的作业记录也留在机构手里，方便老师长期跟进。</li>
+          <li><b>做得更窄</b>：先把五至八年级数学的作业批改和错题跟踪做扎实，不一上来就铺满所有年级、所有科目。</li>
+        </ul>
+        <p>对方的品牌声量和内容积累确实更强，这一点不回避。我们的机会，是让中小机构不用背上沉重的加盟和库存，也能把作业数据用起来。</p>
       </div>
-      <div id="entryBody"></div>
     </div>
-    <div id="subjectZone" style="margin-top:16px"></div>
-    <div class="card" style="margin-top:16px;background:linear-gradient(135deg,#fffbeb,#fef3c7);cursor:pointer" onclick="openBook()">
-      <h3 style="margin:0">📖 仿真课本（开发中）</h3>
-      <p class="small" style="margin:6px 0 0">像翻真课本一样看章节目录和例题，点这里打开双页视图</p>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">2</span><span>家长打开小程序，能看到什么？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>比如周五晚上吃完饭，家长不用在群里追问老师，点开周报就能知道：这周交了几份作业，哪类题开始稳定了，哪一处还反复出错。</p>
+        <ul>
+          <li>报告会把问题说到具体章节，例如解方程时移项容易漏变号，而不是只给一个笼统的分数。</li>
+          <li>能看到几周前后的变化，知道孩子是在原地打转，还是某个薄弱点正在慢慢补上。</li>
+          <li>家里不需要再添一台专用设备，孩子在机构完成纸质作业，家长在手机上接收结果即可。</li>
+        </ul>
+        <p>家长真正想确认的，是钱花出去之后有没有人认真盯着孩子。持续、具体的反馈，比偶尔一句「最近挺努力」更让人安心。</p>
+      </div>
     </div>
-    <p class="muted" style="text-align:center;margin-top:16px">免费演示 · 非商用示例内容</p>
-  </main>
-  <div class="walls"><div class="wall card"><h4>⚔️ 挑战成就</h4><div id="wallRight"></div></div></div>
- </div>
-</div>
-
-<button id="aiFab" style="display:none" onclick="openModal('aiModal')">AI<br>老师</button>
-<div id="pet" style="display:none">
-  <div class="bubble" id="petBubble">陪你一起学，加油！</div>
-  <div class="face" id="petFace" onclick="petClick()">🐱</div>
-  <div class="row" style="justify-content:center;margin-top:5px">
-    <button class="btn ghost small" onclick="swapPet()">换宠物</button>
-    <button class="btn ghost small" onclick="document.getElementById('pet').style.display='none'">隐藏</button>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">3</span><span>老师每天用它，能少忙什么？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>晚托结束已经九点多，桌上还摞着三十多份作业。过去要一页页翻、逐题打钩，再把错题抄到表格里；现在拍照上传后，常规题先自动核对，老师把精力留给字迹模糊、步骤拿不准的那几道。</p>
+        <ul>
+          <li><b>少做重复登记</b>：谁没交、谁同一类题连错几次，系统会整理成名单，不必靠记忆翻本子。</li>
+          <li><b>备课有依据</b>：如果全班大半人都在同一个知识点上栽跟头，下一节课先讲什么就很清楚了。</li>
+          <li><b>最后仍由老师确认</b>：遇到争议题可以查看原作业图片，改判结果也会同步到报告里。</li>
+          <li><b>和家长谈续费时更从容</b>：打开孩子近一个月的记录，进步和遗留问题都能摆在桌面上聊。</li>
+        </ul>
+        <p>日常动作没有大变，还是发作业、收作业、拍照上传。先拿一个班试用，老师顺手了再推广到其他班级。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">4</span><span>孩子用一阵子，效果怎么看出来？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>不是做完一份卷子就立刻下结论，而是看一个完整的小周期：</p>
+        <ul>
+          <li><b>先摸清底细</b>：通过一次诊断找出最值得先补的几个知识点，避免东做一套、西做一套。</li>
+          <li><b>在机构限时完成</b>：每次任务不贪多，孩子在老师看得见的地方写完，习惯更容易坚持下来。</li>
+          <li><b>隔几天再遇同类题</b>：错题会换个数字或问法重新出现，能独立做对，才算真的掌握。</li>
+          <li><b>约四周后复测</b>：用难度接近的题目再测一次，对比各知识点的掌握情况，并把变化发给家长。</li>
+        </ul>
+        <p>考试分数还会受试卷难度和当天状态影响，所以我们不打包票说一定涨多少分。能承诺的是把问题找准、练习跟上、变化记录清楚。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">5</span><span>适合多大的孩子、先做哪科？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>主要面向<b>小学五年级到初中八年级</b>，其中六、七年级最典型。这个阶段作业量明显增加，数学也从计算慢慢转向方程和代数，前面欠下的小漏洞很容易越积越多。</p>
+        <ul>
+          <li>年级太低时，孩子书写还不稳定，很多流程要靠家长帮忙，体验容易打折。</li>
+          <li>到了九年级，升学压力和主观题深度都上来了，家长更看重名师与真题，工具的说服力会变弱。</li>
+          <li>数学的答案相对明确，错因也容易归类，所以先从数学做起；流程跑顺后，再考虑英语等科目。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">6</span><span>机构老板最头疼的几件事，它能帮上吗？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <ul>
+          <li><b>家长咨询后迟迟不报名</b>：可以先让孩子做一次免费诊断，把薄弱点报告拿给家长看，沟通从「感觉基础弱」变成具体的补习顺序。</li>
+          <li><b>老师一忙就顾不上跟进</b>：批改和统计交给系统后，老师能把时间用在答疑、盯订正和联系家长上。</li>
+          <li><b>续费时说不清价值</b>：每周记录和阶段报告能展示孩子这段时间补了什么、还差什么。</li>
+          <li><b>学生资料散在各处</b>：作业、错题和掌握情况集中保存，换老师接班时也不用从头摸索。</li>
+        </ul>
+        <p>它不要求机构把线下课全部搬到网上，只补招生咨询、课后作业和家长反馈这几个容易漏水的环节。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">7</span><span>不用学习机，孩子会不会分心玩手机？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>封闭式学习机在防分心上确实有优势，所以我们干脆避开这个问题：<b>孩子做题时不拿手机，还是低头在纸上写。</b></p>
+        <ul>
+          <li>主要使用场景放在托管和自习室，老师在场，任务通常控制在十几到二十分钟。</li>
+          <li>手机主要由老师用来拍照上传，家长端则用来接收报告。</li>
+          <li>回家后只安排少量错题回顾，不让孩子长时间对着屏幕刷题。</li>
+        </ul>
+        <p>这样既保留纸笔练习的习惯，也不用让每个家庭先购买一台专用设备。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">8</span><span>机器批错了怎么办？谁说了算？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>我们不会把整页作业随手丢给模型，让它凭感觉判分。作业纸提前印好定位标记和答题区域，拍照后先确认每道题的位置，再读取孩子写的内容，最后按标准答案和容错规则核对。</p>
+        <ul>
+          <li>字迹太潦草、涂改严重或识别把握不大时，题目会单独标出来，等老师点选确认。</li>
+          <li>每道题都能回看原始图片，家长有疑问时可以当面核对。</li>
+          <li>老师改判后，错题本和学情报告会一起更新，不会出现两边对不上的情况。</li>
+        </ul>
+        <p>选择、填空和计算题最适合自动处理；应用题的完整步骤更复杂，初期会保留老师确认，不夸口说所有题型都能完全无人批改。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">9</span><span>双减之后，这样做合规吗？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>这个产品提供的是<b>作业批改、错题整理和学情记录</b>，本身不组织学科授课、不出售课程，也不用「保证涨分」之类的话术招生。</p>
+        <p>托管班、自习室和素质类机构日常仍要处理孩子带回来的作业，老师和家长也需要知道完成情况，这正是工具服务的场景。当然，机构自己的经营范围和上课安排，仍要遵守所在地现行规定。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">10</span><span>收费怎么算？能不能先试一阵？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <ul>
+          <li><b>先把账算明白</b>：采用公开的年费方式，不需要先囤设备，也不在家长缴费里层层抽成。</li>
+          <li><b>先选一个班试点</b>：连续跑四周，观察批改耗时有没有下降、诊断后有多少家长愿意试听、周报是否帮助了续费沟通。</li>
+          <li><b>试点前约定衡量标准</b>：如果实际结果没达到双方事先认可的线，就不进入正式付费；有效果，再谈扩大到其他班级。</li>
+        </ul>
+        <p>对机构来说，先用真实班级验证，再决定是否长期使用，比听销售讲一堆概念更踏实。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">11</span><span>家长问还剩多少课、退费能退多少，怎么当场说清？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>最怕的场景是家长站在前台问一句，老师翻出三本签到表、再打开两个表格，越算越对不上，最后变成「你们是不是少记了两节」。</p>
+        <ul>
+          <li><b>每个孩子一本明白账</b>：买了多少次、已经上掉几次、请假补课算不算扣课，都按事先约定的规则逐条记下来。</li>
+          <li><b>家长自己也能查</b>：不用等老师截图发群里，打开小程序就能看到剩余次数和每次上课日期。</li>
+          <li><b>退费先试算再谈</b>：输入退费日期，系统按已上课次和约定单价算出应退金额，明细一条条列出来，双方对着同一张单子确认。</li>
+        </ul>
+        <p>账目透明不等于不会有分歧，但至少不用靠记忆和本子扯皮。规则提前写清、记录当场可查，退费谈判会平静很多。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">12</span><span>带班老师突然离职，学生和记录会不会跟着走？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>不少小机构的真实情况是：孩子哪儿薄弱、家长脾气怎么样、下次该补什么，全装在带班老师一个人脑子里。人一走，新老师只能重新摸索，家长也容易动摇。</p>
+        <ul>
+          <li><b>档案留在机构</b>：作业记录、错题、掌握度变化和历次周报都沉淀在机构账号里，不随个人离职消失。</li>
+          <li><b>一键生成交接单</b>：每个孩子当前卡在哪个知识点、最近状态如何、家长有什么特别交代，整理成一份清单给接手老师。</li>
+          <li><b>接手不断档</b>：新老师第一节课就知道先盯谁的订正、跟哪位家长同步什么，不用让孩子再适应一个月。</li>
+        </ul>
+        <p>工具挡不住老师离职，但能让机构的教学资产留在自己手里，换人时家长感受到的是衔接，而不是从头再来。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">13</span><span>孩子快要退费了，系统能提前看出苗头吗？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>退费很少是突然发生的。往往先是连着请假两次，接着作业开始拖交，周报发过去家长也不回了——等到期末家长说「下学期先不来了」，其实信号早就出现过。</p>
+        <ul>
+          <li><b>把异常攒到一起看</b>：出勤下滑、作业完成率下降、同一知识点长期没进展、家长长时间未查看报告，都会被标记出来。</li>
+          <li><b>分轻重排顺序</b>：风险高的孩子排在前面，老师先联系谁、聊什么，有个明确的先后。</li>
+          <li><b>挽留有具体动作</b>：可以安排一次面谈、调整任务难度，或给家长发一份阶段复盘，而不是干巴巴问一句「还续吗」。</li>
+        </ul>
+        <p>预警不是算命，它只是把散落在签到表和聊天记录里的苗头提前摆到老师面前，争取在家长下决心之前先沟通一次。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">14</span><span>老家长帮忙介绍新学生，奖励怎么记才不乱？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>口头承诺最容易出问题：介绍时说好送两节课，三个月后家长来问，前台换了人，谁也想不起来当时答应了什么。</p>
+        <ul>
+          <li><b>分享图带机构自己的名字</b>：家长转发孩子进步报告时，机构品牌和诊断入口一起带出去，新家长扫码就能体验。</li>
+          <li><b>介绍关系自动留痕</b>：每位老家长有专属介绍码，新学生从哪个码进来、后来有没有报名，一查便知。</li>
+          <li><b>奖励自动记账</b>：赠课、优惠或小礼品发放后直接记进课消账本，兑现没兑现不用再翻聊天记录。</li>
+        </ul>
+        <p>老家长愿意开口介绍，多半是因为孩子确实有变化。系统要做的，是让这份信任不被记账混乱消耗掉。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">15</span><span>预收费的合规红线，系统怎么帮着把关？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>很多机构不是故意超收，而是卖课时顺手推了大课包，事后才发现单次收费时长或金额超出了当地规定，整改起来很被动。</p>
+        <ul>
+          <li><b>下单时先自检</b>：收费方案录入后，系统按「单次收费不超过 3 个月、不超过 5000 元」的常见红线做校验，超限直接提醒并拦下。</li>
+          <li><b>拆成合规节奏</b>：长课包可以拆成多次收费，到期前自动提醒家长续费，现金流节奏也更稳。</li>
+          <li><b>每笔都有记录</b>：收费、课消、退费连成一条链，遇到检查或家长询问时能快速拿出明细。</li>
+        </ul>
+        <p>各地执行口径可能不同，系统提醒不能替代机构自己的合规判断；但把检查放在收费之前，总比事后补救强。</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false"><span class="qn">16</span><span>教室总坐不满，系统能帮上什么忙？</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a">
+        <p>房租和老师工资是按整间教室付的，三十个座位只坐十八个，空着的十二个位置就是每个月白白漏掉的收入——只是平时没人把这笔账摆到台面上。</p>
+        <ul>
+          <li><b>满班率一眼看清</b>：每个班级、每个时段坐了多少人、还剩几个空位，集中在一个看板上，低于七成的班会标出来。</li>
+          <li><b>招生先填空位时段</b>：扫码诊断和试听名额优先推给不满的班，而不是新开一个班再多付一份老师工资。</li>
+          <li><b>转介绍定向发力</b>：空位班的在读家长可以重点邀请分享报告图，介绍来的孩子直接进这个时段。</li>
+        </ul>
+        <p>把现有教室坐满，往往比新租一间教室更赚钱。先看清空位在哪，招生动作才不会盲目。</p>
+      </div>
+    </div>
   </div>
+</main>
+
+<!-- module views injected here -->
+<div id="moduleViews"></div>
+
+<footer class="foot">
+  AI伴学小程序 · 四角星芒工作室出品<br>
+  本页所有学生、成绩与报告均为演示虚构数据，不代表真实批改效果；正式版准确率以真实作业样本实测为准。
+</footer>
 </div>
-
-<!-- 弹窗 -->
-<div class="modalBg" id="logModal"><div class="modal"><button class="x" onclick="closeModal('logModal')">×</button>
-<h3>更新日志</h3><p class="small"><b>v1.2</b> 英语默写判分、课文朗读<br><b>v1.1</b> 错题集重做、成就墙<br><b>v1.0</b> 摸底诊断、掌握度地图、8 步学习流程</p></div></div>
-
-<div class="modalBg" id="contactModal"><div class="modal"><button class="x" onclick="closeModal('contactModal')">×</button>
-<h3>联系作者</h3><p class="small">这是演示版页面。正式版会在这里放作者的联系方式与支持入口，演示版不放真实联系方式。</p></div></div>
-
-<div class="modalBg" id="loginModal"><div class="modal"><button class="x" onclick="closeModal('loginModal')">×</button>
-<h3>登录 / 注册</h3>
-<div class="tabs"><button class="tab on" id="tabCloud" onclick="loginTab('cloud')">云端账号</button>
-<button class="tab" id="tabLocal" onclick="loginTab('local')">本机账号</button></div>
-<p class="small" id="loginHint">云端账号：手机号 + 密码，进度跨设备同步（演示版在本机模拟）。</p>
-<div class="stack">
- <input type="text" id="loginName" placeholder="手机号 / 用户名">
- <input type="password" id="loginPw" placeholder="密码">
- <button class="btn" onclick="doLogin()">登录 / 注册</button>
- <p class="muted" id="loginMsg"></p>
-</div></div></div>
-
-<div class="modalBg" id="aiModal"><div class="modal"><button class="x" onclick="closeModal('aiModal')">×</button>
-<h3>🤖 AI 老师</h3>
-<p class="small">用你自己的 API Key 接入，Key 只存在这台设备的浏览器里，不上传。选一个预设，填好保存就能聊。</p>
-<div class="stack">
- <select id="aiPreset" onchange="aiPresetChange()">
-   <option value="glm">智谱 GLM</option><option value="doubao">豆包</option>
-   <option value="deepseek">DeepSeek</option><option value="qwen">通义千问</option>
-   <option value="silicon">硅基流动</option>
- </select>
- <input type="text" id="aiUrl" placeholder="接口地址">
- <div class="row"><input type="password" id="aiKey" placeholder="API Key" style="flex:1">
- <button class="btn ghost small" onclick="toggleKey()">显示</button></div>
- <input type="text" id="aiModel" placeholder="模型名">
- <div class="row"><button class="btn small" onclick="saveAi()">保存</button>
- <button class="btn ghost small" onclick="clearAi()">清除</button>
- <span class="muted" id="aiMsg"></span></div>
- <div class="row">
-   <button class="btn ghost small" onclick="quickAsk('换个说法讲讲我正在学的知识点')">换个说法讲</button>
-   <button class="btn ghost small" onclick="quickAsk('举个简单的例子')">举个简单例子</button>
-   <button class="btn ghost small" onclick="quickAsk('给我一点提示，不要直接给答案')">给点提示</button>
- </div>
- <div id="aiChat" class="small" style="max-height:220px;overflow:auto;background:#f8fafc;border-radius:12px;padding:12px"></div>
- <div class="row"><input type="text" id="aiInput" placeholder="问 AI 老师…" style="flex:1">
- <button class="btn small" onclick="sendAi()">发送</button></div>
-</div></div></div>
-
-<div class="modalBg" id="bookModal"><div class="modal" style="max-width:820px"><button class="x" onclick="closeModal('bookModal')">×</button>
-<h3>📖 仿真课本 · 数学</h3>
-<div class="book">
- <div><b>目录</b><p class="small">第一章 有理数 …… 1<br>　1.1 正数和负数 …… 2<br>　1.2 有理数的运算 …… 6<br>第二章 整式的加减（建设中）<br>第三章 一元一次方程（建设中）</p></div>
- <div><b>1.1 正数和负数</b>
- <p class="small">像 +3、+2.5 这样大于 0 的数叫正数；像 −3、−2.5 这样在正数前面加上负号的数叫负数。0 既不是正数，也不是负数。</p>
- <p class="small"><b>例题</b>：如果水位上升 2 米记作 +2 米，那么水位下降 1.5 米记作什么？</p>
- <button class="btn small" onclick="document.getElementById('bookAns').style.display='block'">看讲解</button>
- <p class="small" id="bookAns" style="display:none">下降与上升相反，记作 −1.5 米。知识点：用正负数表示相反意义的量。变式：收入 500 元记作 +500，支出 200 元记作 −200。</p></div>
-</div></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
-const $=id=>document.getElementById(id);
-const STAR='<svg viewBox="0 0 100 100" fill="#fff"><path d="M50 2 C56 34 66 44 98 50 C66 56 56 66 50 98 C44 66 34 56 2 50 C34 44 44 34 50 2 Z"/></svg>';
-document.querySelectorAll("[data-star]").forEach(e=>e.innerHTML=STAR);
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-/* 题型: c选择 f填空 j判断; a=答案(选择为下标,填空为文本) */
-function Q(t,s,o,a,e,d){return{t,s,o:o||[],a,e,d:d||"基础"}}
-const SUBJECTS={
-math:{name:"数学",icon:"数",color:"#2563eb",kps:[
-{name:"有理数",lesson:"正数、负数和 0 统称有理数。数轴上右边的数总比左边的数大；一个数的绝对值是它到原点的距离。",example:"例：|−5|=5，−5 在数轴上位于 0 左边 5 个单位。",qs:[
- Q("c","下列各数中，是负数的是？",["0","−2","3.5","+7"],1,"负数前面带负号且小于 0，−2 是负数。"),
- Q("f","|−8| 的值是？（填数字）",[],"8","绝对值表示距离，结果是非负数。"),
- Q("j","0 既不是正数，也不是负数。",[],0,"判断正确，0 是正负数的分界。")]},
-{name:"整式加减",lesson:"合并同类项：系数相加，字母和指数不变。去括号时，括号前是负号，括号里每一项都要变号。",example:"例：3x+2x=5x；−(x−2)=−x+2。",qs:[
- Q("c","3x + 5x 等于？",["8x","15x","8x²","2x"],0,"同类项系数相加：3+5=8。"),
- Q("f","化简：2a − (a − 3) = ？（填如 a+3）",[],"a+3","去括号变号：2a−a+3=a+3。","提高"),
- Q("c","下列是同类项的是？",["2x 与 2y","3x² 与 −x²","x 与 x²","5 与 5x"],1,"字母相同、指数相同才是同类项。")]},
-{name:"一元一次方程",lesson:"解方程四步：去分母、去括号、移项、合并同类项，系数化为 1。移项要变号。",example:"例：2x+3=9，移项得 2x=6，x=3。",qs:[
- Q("c","方程 x + 5 = 12 的解是？",["5","7","12","17"],1,"x=12−5=7。"),
- Q("f","方程 3x = 15 的解 x = ？",[],"5","两边同除以 3。"),
- Q("c","解 2(x−1)=6，第一步去括号得？",["2x−1=6","2x−2=6","x−2=6","2x+2=6"],1,"2 乘括号里每一项。","提高")]},
-{name:"几何图形初步",lesson:"线段有两个端点，射线有一个端点，直线没有端点。角的大小与边的长短无关，只与张开程度有关。",example:"例：90° 的角叫直角，180° 的角叫平角。",qs:[
- Q("c","下列图形中，没有端点的是？",["线段","射线","直线","角"],2,"直线向两方无限延伸，没有端点。"),
- Q("f","一个直角是 ____ 度。（填数字）",[],"90","直角等于 90°。"),
- Q("j","角的两边越长，角就越大。",[],1,"角的大小只与张开程度有关。")]},
-{name:"数据收集",lesson:"全面调查是考察全体对象，抽样调查是抽取一部分。样本要有代表性，样本容量越大，结果越可靠。",example:"例：了解全校学生身高，抽每个年级一个班测量是抽样调查。",qs:[
- Q("c","了解一批灯泡的使用寿命，适合用？",["全面调查","抽样调查","不用调查","随便猜"],1,"寿命检测有破坏性，适合抽样。"),
- Q("j","抽样调查的样本越大，结果通常越可靠。",[],0,"样本容量大，代表性更强。"),
- Q("f","一组数据 2、4、6 的平均数是？",[],"4","(2+4+6)÷3=4。","提高")]},
-{name:"概率初步",lesson:"概率 = 发生的结果数 ÷ 所有等可能结果数，范围在 0 到 1 之间。必然事件概率为 1，不可能事件为 0。",example:"例：掷一枚均匀硬币，正面朝上的概率是 1/2。",qs:[
- Q("c","掷一枚均匀骰子，掷出 6 点的概率是？",["1/2","1/3","1/6","1"],2,"6 种等可能结果，1 种符合。"),
- Q("j","不可能事件的概率是 0。",[],0,"不可能发生，概率为 0。"),
- Q("f","袋里 3 个红球 1 个白球，摸到红球的概率是？（填如 3/4）",[],"3/4","红球 3 个，共 4 个。","提高")]}]},
-chinese:{name:"语文",icon:"语",color:"#16a34a",kps:[
-{name:"字音字形",lesson:"形近字看偏旁，多音字看语境。积累时把易错字放进词语里记，比单记一个字牢。",example:"例：「辩论」用言字旁，「辨别」中间是点撇。",qs:[
- Q("c","下列词语书写正确的是？",["再接再励","迫不急待","一丝不苟","走头无路"],2,"「一丝不苟」正确，其余应为厉、及、投。"),
- Q("c","「参差不齐」中「差」的读音是？",["chà","cī","chāi","chā"],1,"参差读 cēn cī。","提高"),
- Q("j","「燥」和「躁」意思相同，可以互换。",[],1,"燥指干燥，躁指急躁，不能互换。")]},
-{name:"病句辨析",lesson:"常见病句：成分残缺、搭配不当、语序不当、前后矛盾。先找主干，再看修饰。",example:"例：「通过这次活动，使我受益」缺主语，应删「通过」或「使」。",qs:[
- Q("c","下列句子没有语病的是？",["他大约肯定能来","我把作业写完了","因为下雨，所以他迟到了原因","这本书的内容很丰富多彩极了"],1,"第二句成分完整、搭配恰当。"),
- Q("j","「大约」和「肯定」用在一起不矛盾。",[],1,"大约表估计，肯定表确定，前后矛盾。"),
- Q("c","「他的写作水平明显改进了」病因是？",["成分残缺","搭配不当","语序不当","重复"],1,"水平应与「提高」搭配。","提高")]},
-{name:"古诗文默写",lesson:"默写先理解句意，再注意易错字：通假字、生僻字、虚词最容易丢分。",example:"例：「海内存知己，天涯若比邻」——王勃《送杜少府之任蜀州》。",qs:[
- Q("f","补写：海内存知己，____。（填下句）",[],"天涯若比邻","出自王勃《送杜少府之任蜀州》。"),
- Q("c","「会当凌绝顶，一览众山小」出自哪位诗人？",["李白","杜甫","王维","白居易"],1,"杜甫《望岳》。"),
- Q("f","补写：不识庐山真面目，____。",[],"只缘身在此山中","苏轼《题西林壁》。","提高")]},
-{name:"文言实词",lesson:"文言实词靠语境推断：组词法、代入法最常用。一词多义要结合句子看。",example:"例：「走」在古文里常是「跑」，如「走马观花」。",qs:[
- Q("c","「学而时习之」中「时」的意思是？",["时间","按时","时常","时候"],1,"时习：按一定的时间温习。"),
- Q("c","「走马观花」中「走」的意思是？",["行走","跑","离开","逃跑"],1,"古义「走」为跑。","提高"),
- Q("j","文言文里的「妻子」和现代汉语意思完全相同。",[],1,"古义指妻子和儿女。")]},
-{name:"现代文阅读",lesson:"阅读先抓中心句，再找依据。概括题用「谁+做了什么+结果」，赏析题答「手法+内容+效果」。",example:"例：赏析比喻句，要说清把什么比作什么、写出了什么特点。",qs:[
- Q("c","概括文章主要内容最有效的方法是？",["抄第一段","找中心句并合并要点","数自然段","只看标题"],1,"中心句加要点合并最完整。"),
- Q("j","赏析句子只需要指出修辞手法就够了。",[],1,"还要结合内容和表达效果。"),
- Q("c","「他像一阵风似的冲了出去」用了什么修辞？",["拟人","比喻","夸张","排比"],1,"把他比作风，是比喻。")]},
-{name:"作文立意",lesson:"立意要小而深：从一件小事写出真情实感。开头点题，结尾升华，中间用细节撑起来。",example:"例：写「坚持」不必写大事，写每天背 10 个单词的细节更动人。",qs:[
- Q("c","作文选材最重要的是？",["越新奇越好","真实具体、有细节","字数越多越好","全是名人名言"],1,"真实具体才有感染力。"),
- Q("j","作文开头越长越能吸引读者。",[],1,"开头应简洁点题。"),
- Q("c","下列哪种结尾更好？",["突然结束","呼应开头并点明感悟","再讲一个新故事","抄一段名言"],1,"呼应加升华最完整。","提高")]}]},
-english:{name:"英语",icon:"英",color:"#dc2626",kps:[
-{name:"一般现在时",lesson:"主语是第三人称单数时，动词加 -s/-es；其他人称用动词原形。常与 always、usually、every day 连用。",example:"例：She reads English every morning.",qs:[
- Q("c","He ____ to school by bus every day.",["go","goes","going","gone"],1,"主语 He 是第三人称单数，go 变 goes。"),
- Q("f","填空：They ____ (play) football on Sundays.",[],"play","主语 They 是复数，用原形。"),
- Q("j","「She like apples.」这句话语法正确。",[],1,"应为 She likes apples。")]},
-{name:"名词复数",lesson:"一般加 -s；以 s/x/ch/sh 结尾加 -es；辅音字母+y 结尾变 y 为 i 再加 -es；不规则变化单独记。",example:"例：box→boxes，city→cities，child→children。",qs:[
- Q("c","「box」的复数是？",["boxs","boxes","boxies","box"],1,"以 x 结尾加 -es。"),
- Q("f","「child」的复数是？",[],"children","不规则变化。","提高"),
- Q("c","下列复数形式正确的是？",["citys","cities","cityes","citis"],1,"辅音+y 变 i 加 -es。")]},
-{name:"形容词比较级",lesson:"短形容词加 -er，最高级加 -est；多音节词前面加 more/most。比较时常用 than 连接。",example:"例：tall→taller→tallest；beautiful→more beautiful。",qs:[
- Q("c","Tom is ____ than Jack.",["tall","taller","tallest","more tall"],1,"than 前面用比较级 taller。"),
- Q("f","填空：This book is ____ (interesting) than that one.",[],"more interesting","多音节词用 more。","提高"),
- Q("j","「more better」是正确的比较级形式。",[],1,"better 本身已是比较级。")]},
-{name:"情态动词",lesson:"can/could 表能力或请求，must 表必须，should 表应该。情态动词后接动词原形，没有人称变化。",example:"例：You should drink more water.",qs:[
- Q("c","You ____ finish your homework first.",["should","shoulds","to should","shoulding"],0,"情态动词后接原形。"),
- Q("f","填空：____ you swim?（表示能力）",[],"Can","问能力用 Can。"),
- Q("j","「He can sings well.」语法正确。",[],1,"can 后用原形 sing。")]},
-{name:"阅读理解",lesson:"先读问题再读文章，带着问题找定位句。细节题回原文找依据，推断题不能过度发挥。",example:"例：问时间就找时间词，问原因就找 because 附近。",qs:[
- Q("c","做阅读理解细节题，最可靠的方法是？",["凭印象选","回原文找依据句","选最长的选项","猜"],1,"定位原文依据最可靠。"),
- Q("j","推断题的答案可以直接在原文找到原句。",[],1,"推断题需要根据原文推理。"),
- Q("c","文章中「because」后面通常是？",["结果","原因","时间","地点"],1,"because 引导原因。")]},
-{name:"词汇辨析",lesson:"形近词看拼写，近义词看搭配。把单词放进短语里记，如 look after、look for。",example:"例：borrow 是借入，lend 是借出。",qs:[
- Q("c","Can I ____ your pen?（借入）",["lend","borrow","keep","buy"],1,"向别人借用 borrow。"),
- Q("f","填空：Please look ____ the baby.（照顾）",[],"after","look after 表示照顾。","提高"),
- Q("c","「quite」和「quiet」的区别是？",["意思相同","quite 是相当，quiet 是安静","都是安静","都是相当"],1,"注意拼写顺序不同。")]}]},
-physics:{name:"物理",icon:"物",color:"#7c3aed",kps:[
-{name:"长度测量",lesson:"刻度尺读数要估读到分度值的下一位，视线与尺面垂直。",example:"例：分度值 1mm 的尺，读数如 2.35cm。",qs:[
- Q("c","使用刻度尺读数时，视线应？",["斜着看","与尺面垂直","从侧面看","闭一只眼"],1,"视线垂直才准确。"),
- Q("f","1 米 = ____ 厘米。（填数字）",[],"100","1m=100cm。")]},
-{name:"声现象",lesson:"声音由振动产生，传播需要介质，真空不能传声。音调由频率决定，响度由振幅决定。",example:"例：敲鼓时鼓面振动发声。",qs:[
- Q("j","真空可以传播声音。",[],1,"声音传播需要介质。"),
- Q("c","音调的高低由什么决定？",["振幅","频率","距离","音色"],1,"频率越高音调越高。","提高")]},
-{name:"光的反射",lesson:"反射角等于入射角，反射光线、入射光线和法线在同一平面内。镜面反射和漫反射都遵守反射定律。",example:"例：平面镜成像大小相等、左右相反。",qs:[
- Q("c","入射角 30° 时，反射角是？",["15°","30°","60°","90°"],1,"反射角等于入射角。"),
- Q("j","漫反射不遵守光的反射定律。",[],1,"漫反射同样遵守。")]},
-{name:"密度",lesson:"密度 = 质量 ÷ 体积，是物质的一种特性，与质量和体积大小无关。",example:"例：水的密度 1.0×10³ kg/m³。",qs:[
- Q("f","质量 10g、体积 5cm³ 的物体密度是 ____ g/cm³。",[],"2","10÷5=2。"),
- Q("j","一块铁切成两半，每半的密度变为原来的一半。",[],1,"密度是物质特性，不随质量改变。","提高")]}]},
-chemistry:{name:"化学",icon:"化",color:"#0891b2",kps:[
-{name:"物质的变化",lesson:"物理变化没有新物质生成，化学变化有新物质生成，这是两者的本质区别。",example:"例：冰融化是物理变化，蜡烛燃烧是化学变化。",qs:[
- Q("c","下列属于化学变化的是？",["冰融化","纸张燃烧","玻璃破碎","水蒸发"],1,"燃烧生成新物质。"),
- Q("j","有发光发热现象的一定是化学变化。",[],1,"灯泡发光是物理变化。")]},
-{name:"氧气",lesson:"氧气能支持燃烧，检验氧气用带火星的木条，复燃说明是氧气。",example:"例：实验室可用过氧化氢制取氧气。",qs:[
- Q("c","检验一瓶气体是不是氧气，用？",["燃着的木条看是否熄灭","带火星木条看是否复燃","闻气味","看颜色"],1,"带火星木条复燃是氧气的检验方法。"),
- Q("j","氧气可以燃烧，所以能支持燃烧。",[],1,"氧气助燃但本身不燃烧。","提高")]},
-{name:"水的净化",lesson:"净水方法：沉淀、过滤、吸附、蒸馏。过滤除去不溶性杂质，活性炭吸附色素和异味。",example:"例：蒸馏得到的蒸馏水是纯净物。",qs:[
- Q("c","除去水中不溶性杂质用？",["过滤","蒸馏","吸附","加热"],0,"过滤分离不溶性固体。"),
- Q("f","活性炭净水利用了它的 ____ 性。（填吸附/过滤）",[],"吸附","活性炭吸附色素异味。")]},
-{name:"原子结构",lesson:"原子由原子核和核外电子构成，原子核由质子和中子构成。质子数决定元素种类。",example:"例：碳原子的质子数是 6。",qs:[
- Q("c","决定元素种类的是？",["中子数","质子数","电子数","质量"],1,"质子数决定元素种类。"),
- Q("j","原子中质子数一定等于中子数。",[],1,"质子数与中子数不一定相等。","提高")]}]},
-politics:{name:"道法",icon:"道",color:"#db2777",kps:[
-{name:"成长的节拍",lesson:"中学阶段是人生发展的新阶段，要树立目标、合理规划，珍惜时光。",example:"例：制定一周学习计划并坚持执行。",qs:[
- Q("c","进入中学后，面对新环境应该？",["逃避","积极适应、主动规划","完全依赖父母","放弃目标"],1,"积极适应是成长的第一步。"),
- Q("j","梦想只要想想就能实现。",[],1,"梦想需要努力和行动。")]},
-{name:"友谊的天空",lesson:"友谊是平等的、双向的。交友要真诚、宽容，坚持原则，不交损友。",example:"例：朋友犯错时真诚指出，而不是一味附和。",qs:[
- Q("c","真正的友谊应该是？",["只索取","平等互助","一味顺从","只看成绩"],1,"友谊是平等的双向关系。"),
- Q("j","为了朋友可以不分是非。",[],1,"交友要坚持原则。")]},
-{name:"师生情谊",lesson:"老师是学习的指导者和成长的引路人。尊师重教，主动沟通，正确对待老师的批评。",example:"例：对老师的批评先反思，再沟通。",qs:[
- Q("c","被老师批评后恰当的做法是？",["顶撞","反思并改进","记恨","逃课"],1,"正确对待批评有助于成长。"),
- Q("j","老师的表扬和批评都是关爱。",[],0,"批评同样是老师的关爱。")]},
-{name:"生命的思考",lesson:"生命是独特的、不可逆的，要珍爱生命、养护精神，让生命更有意义。",example:"例：参加志愿服务，体会生命的价值。",qs:[
- Q("c","下列做法体现珍爱生命的是？",["熬夜打游戏","规律作息、锻炼身体","暴饮暴食","不系安全带"],1,"健康生活是珍爱生命。"),
- Q("j","生命的意义只在于活得久。",[],1,"生命意义在于创造价值。","提高")]}]},
-history:{name:"历史",icon:"史",color:"#b45309",kps:[
-{name:"夏商周",lesson:"夏朝是中国历史上第一个王朝，商朝甲骨文成熟，西周实行分封制。",example:"例：甲骨文是目前所知最早的成熟汉字。",qs:[
- Q("c","中国历史上第一个王朝是？",["商朝","夏朝","周朝","秦朝"],1,"夏朝约公元前 2070 年建立。"),
- Q("f","商朝刻在龟甲兽骨上的文字叫 ____。",[],"甲骨文","甲骨文是成熟汉字。")]},
-{name:"秦的统一",lesson:"公元前 221 年秦始皇统一六国，建立中央集权制度，统一文字、货币、度量衡。",example:"例：统一文字为小篆。",qs:[
- Q("c","秦统一六国是在哪一年？",["公元前 221 年","公元前 202 年","公元 220 年","公元前 475 年"],0,"公元前 221 年秦完成统一。"),
- Q("j","秦朝统一后使用的标准文字是小篆。",[],0,"书同文，统一为小篆。")]},
-{name:"汉武帝",lesson:"汉武帝推行推恩令削弱诸侯，罢黜百家、独尊儒术，派张骞出使西域开辟丝绸之路。",example:"例：张骞通西域促进了中外交流。",qs:[
- Q("c","开辟丝绸之路的是？",["张骞","班超","郑和","玄奘"],0,"张骞出使西域开辟丝绸之路。"),
- Q("f","汉武帝采纳董仲舒建议，实行罢黜百家、____。",[],"独尊儒术","独尊儒术确立儒学地位。","提高")]},
-{name:"唐朝",lesson:"唐朝政治开明、经济繁荣，贞观之治与开元盛世是盛世代表，长安是国际化大都市。",example:"例：唐太宗的年号是贞观。",qs:[
- Q("c","「贞观之治」是哪位皇帝在位时期？",["唐高祖","唐太宗","唐玄宗","武则天"],1,"唐太宗李世民年号贞观。"),
- Q("j","唐朝的都城是洛阳。",[],1,"唐朝都城是长安。")]}]}
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var toastTimer=null;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* ---------- module registry ---------- */
+var ICONS={
+ exam:'<path d="M6 3h9l4 4v14H6z" fill="none" stroke-width="1.8"/><path d="M9 12h6M9 16h4" stroke-width="1.8" stroke-linecap="round"/>',
+ hw:'<rect x="4" y="5" width="16" height="14" rx="3" fill="none" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke-width="1.8"/><path d="M8 5l1.2-2h5.6L16 5" fill="none" stroke-width="1.8"/>',
+ cn:'<path d="M5 20c6-1 12-7 13-15-8 1-14 7-15 13l-1 3 3-1z" fill="none" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 20C8 14 12 10 18 5" fill="none" stroke-width="1.8"/>',
+ en:'<path d="M4 6h9M8.5 4v2c0 4-2.5 7.5-5 9M6 9c1.5 3 4 5.5 7 6.5" fill="none" stroke-width="1.8" stroke-linecap="round"/><path d="M13 20l4.5-10L22 20M14.8 16.5h5.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ book:'<path d="M6 3h13v18H6z" fill="none" stroke-width="1.8"/><path d="M6 3v18M10 8h5M10 12h5" fill="none" stroke-width="1.8" stroke-linecap="round"/>',
+ radar:'<circle cx="12" cy="12" r="8.5" fill="none" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+ recruit:'<circle cx="11" cy="11" r="7" fill="none" stroke-width="1.8"/><circle cx="11" cy="11" r="3" fill="none" stroke-width="1.8"/><path d="M16 16l5 5" stroke-width="1.8" stroke-linecap="round"/>',
+ renew:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4l3 2" fill="none" stroke-width="1.8" stroke-linecap="round"/>',
+ chart:'<path d="M4 20V9M10 20V4M16 20v-8M22 20H2" fill="none" stroke-width="1.8" stroke-linecap="round"/>',
+ ledger:'<path d="M5 3h14v18H5z" fill="none" stroke-width="1.8"/><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3" stroke-width="1.8" stroke-linecap="round"/>',
+ alert:'<path d="M12 4L2.5 20h19L12 4z" fill="none" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor"/>',
+ handover:'<circle cx="8" cy="8" r="3.2" fill="none" stroke-width="1.8"/><path d="M3 20c.6-3.2 2.6-4.8 5-4.8s4.4 1.6 5 4.8" fill="none" stroke-width="1.8" stroke-linecap="round"/><path d="M15.5 9.5h5M18.5 6.5l3 3-3 3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ referral:'<circle cx="7" cy="12" r="3" fill="none" stroke-width="1.8"/><circle cx="17.5" cy="5.5" r="2.6" fill="none" stroke-width="1.8"/><circle cx="17.5" cy="18.5" r="2.6" fill="none" stroke-width="1.8"/><path d="M9.6 10.6l5.4-3.6M9.6 13.4l5.4 3.6" stroke-width="1.8" stroke-linecap="round"/>'
 };
-const REGIONS=["北京","天津","河北","山西","内蒙古","辽宁","吉林","黑龙江","上海","江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","广西","海南","重庆","四川","贵州","云南","西藏","陕西","甘肃","青海","宁夏","新疆","台湾","香港","澳门"];
-const REGION_BOOK={"上海":"沪教版","江苏":"苏教版","浙江":"浙教版","山东":"青岛版","河北":"冀教版"};
-const BOOKS=["人教版","沪教版","沪教版·2024新版","北师大版","苏教版","统编版","冀教版","青岛版","浙教版","苏科版"];
-const SEMESTERS=[];["一","二","三","四","五","六","七","八","九"].forEach(g=>{SEMESTERS.push(g+"年级上");SEMESTERS.push(g+"年级下")});["高一","高二","高三"].forEach(g=>{SEMESTERS.push(g+"上");SEMESTERS.push(g+"下")});
-const EN_UNITS=[
-{title:"Unit 1 School Life",words:[["school","/skuːl/","n.","学校"],["teacher","/ˈtiːtʃə/","n.","老师"],["student","/ˈstjuːdnt/","n.","学生"],["classroom","/ˈklɑːsruːm/","n.","教室"],["library","/ˈlaɪbrəri/","n.","图书馆"],["friend","/frend/","n.","朋友"],["morning","/ˈmɔːnɪŋ/","n.","早晨"],["happy","/ˈhæpi/","adj.","快乐的"]],
- reading:["I get up at six thirty every morning.","I go to school by bus with my friend.","Our classroom is bright and clean.","We read books in the library after class."]},
-{title:"Unit 2 My Family",words:[["father","/ˈfɑːðə/","n.","父亲"],["mother","/ˈmʌðə/","n.","母亲"],["brother","/ˈbrʌðə/","n.","兄弟"],["sister","/ˈsɪstə/","n.","姐妹"],["doctor","/ˈdɒktə/","n.","医生"],["cook","/kʊk/","v.","做饭"],["together","/təˈɡeðə/","adv.","一起"],["weekend","/ˌwiːkˈend/","n.","周末"]],
- reading:["There are four people in my family.","My father is a doctor.","My mother cooks nice food for us.","We often go to the park together on weekends."]},
-{title:"Unit 3 Seasons",words:[["spring","/sprɪŋ/","n.","春天"],["summer","/ˈsʌmə/","n.","夏天"],["autumn","/ˈɔːtəm/","n.","秋天"],["winter","/ˈwɪntə/","n.","冬天"],["warm","/wɔːm/","adj.","温暖的"],["snow","/snəʊ/","n.","雪"],["flower","/ˈflaʊə/","n.","花"],["swim","/swɪm/","v.","游泳"]],
- reading:["Spring is warm and flowers come out.","Summer is hot and we can swim.","Autumn is cool and leaves turn yellow.","Winter is cold and sometimes it snows."]}];
-const AI_PRESETS={glm:["https://open.bigmodel.cn/api/paas/v4","glm-4-flash"],doubao:["https://ark.cn-beijing.volces.com/api/v3","doubao-pro"],deepseek:["https://api.deepseek.com/v1","deepseek-chat"],qwen:["https://dashscope.aliyuncs.com/compatible-mode/v1","qwen-turbo"],silicon:["https://api.siliconflow.cn/v1","Qwen/Qwen2.5-7B-Instruct"]};
-/* ===== 状态 ===== */
-let S;
-function defState(){return{mastery:{},learned:{},wrong:{},fav:{},diagDone:{},region:"上海",semester:"七年级上",book:"沪教版",genBook:"沪教版五四制",enBook:"沪教版",user:"",
-stats:{answered:0,correct:0,exams:0,best:0,oral:0,dict:0,learned:0,days:[]}}}
-function load(){try{S=Object.assign(defState(),JSON.parse(localStorage.getItem("learnDemoV1")||"{}"))}catch(e){S=defState()}
- S.stats=Object.assign(defState().stats,S.stats||{});
- const today=new Date().toDateString();if(!S.stats.days.includes(today))S.stats.days.push(today);save()}
-function save(){localStorage.setItem("learnDemoV1",JSON.stringify(S))}
-function qid(si,ki,qi){return si+"_"+ki+"_"+qi}
-function allQ(si){const out=[];SUBJECTS[si].kps.forEach((kp,ki)=>kp.qs.forEach((q,qi)=>out.push({id:qid(si,ki,qi),si,ki,kp:kp.name,q})));return out}
-function mastery(si,ki){return (S.mastery[si]||{})[ki]}
-function setMastery(si,ki,v){S.mastery[si]=S.mastery[si]||{};S.mastery[si][ki]=Math.max(0,Math.min(100,Math.round(v)))}
-function subjProgress(si){const kps=SUBJECTS[si].kps;let got=0,sum=0;kps.forEach((_,ki)=>{const m=mastery(si,ki);if(m!=null){got++;sum+=m}});
- return{got,total:kps.length,pct:kps.length?Math.round(sum/kps.length):0}}
-function record(item,ok){S.stats.answered++;if(ok){S.stats.correct++;if(S.wrong[item.id])S.wrong[item.id].mastered=true}
- else{S.wrong[item.id]={id:item.id,si:item.si,ki:item.ki,kp:item.kp,times:((S.wrong[item.id]||{}).times||0)+1,mastered:false}}
- const m=mastery(item.si,item.ki);setMastery(item.si,item.ki,(m==null?50:m)+(ok?12:-10));save();renderWalls();homeStats()}
-function judge(item,val){const q=item.q;if(q.t==="f")return String(val).trim().toLowerCase().replace(/\s+/g,"")===String(q.a).trim().toLowerCase().replace(/\s+/g,"");
- return Number(val)===q.a}
-function ansText(item){const q=item.q;if(q.t==="f")return q.a;if(q.t==="j")return q.a===0?"正确":"错误";return q.o[q.a]}
+var MODULES=[
+ {id:"recruit",icon:"recruit",name:"课前招生",desc:"扫码免费诊断出漏洞报告，家长自动进试听名单，漏斗转化一目了然。",badge:"课前"},
+ {id:"exam",icon:"exam",name:"AI 试卷分析",desc:"整卷拍照上传，逐题批改出诊断报告——家长进店的第一份证据。",badge:"招生邀约抓手"},
+ {id:"hw",icon:"hw",name:"AI 作业批改",desc:"组卷打印、纸上作答、拍照自动批改，标黄题老师一键复核。"},
+ {id:"cn",icon:"cn",name:"AI 语文作文批改",desc:"评分、错别字与病句标注、评语和升格建议，几分钟批完一个班。"},
+ {id:"en",icon:"en",name:"AI 英语作文批改",desc:"语法错误逐处标注，给出修改建议和分档评分。"},
+ {id:"book",icon:"book",name:"学生错题本",desc:"错题按知识点自动归档，一键生成举一反三再练与打印讲义。"},
+ {id:"radar",icon:"radar",name:"学习力测评",desc:"潜力 / 动力 / 效力三维画像，帮老师看清孩子卡在哪。"},
+ {id:"chart",icon:"chart",name:"学情分析",desc:"一人一画像、班级薄弱点排行、家长周报一键推送。"},
+ {id:"renew",icon:"renew",name:"家长端续费",desc:"周报看进步、到期预警、学期成长报告——续费拿数据说话。",badge:"课后"},
+ {id:"ledger",icon:"ledger",name:"课消账本",desc:"每个孩子买了多少、上掉多少、还剩多少一页看清，退费金额自动试算。",badge:"运营",ops:true},
+ {id:"churn",icon:"alert",name:"流失预警",desc:"请假变多、作业掉队、家长不回消息——退费苗头提前标出来挽留。",badge:"运营",ops:true},
+ {id:"handover",icon:"handover",name:"老师交接档案",desc:"学情、错题、家长沟通全在机构档案里，换老师一键生成交接单。",badge:"运营",ops:true},
+ {id:"referral",icon:"referral",name:"转介绍",desc:"老家长分享带机构品牌的报告图，介绍码、奖励、新线索自动串起来。",badge:"运营",ops:true}
+];
+function pillsHTML(active){
+  return '<div class="pills">'+MODULES.map(function(m){
+    return '<button class="pill'+(m.id===active?" on":"")+'" data-go="'+m.id+'">'+m.name.replace("AI ","")+'</button>'}).join("")+"</div>";
+}
+function vhead(m){
+  return '<div class="vhead"><button class="back" data-go="home">← 工作台</button><h2>'+m.name+"</h2>"+
+    (m.badge?'<span class="badge">'+m.badge+"</span>":"")+"</div>"+pillsHTML(m.id);
+}
 
-/* ===== 成就墙 ===== */
-const ACH=[
-["第一天","青铜","登录学习 1 天",()=>S.stats.days.length,1,"L"],["坚持一周","白银","累计登录 7 天",()=>S.stats.days.length,7,"L"],
-["小试牛刀","青铜","累计答题 10 道",()=>S.stats.answered,10,"L"],["勤学苦练","白银","累计答题 50 道",()=>S.stats.answered,50,"L"],
-["百题达人","黄金","累计答题 100 道",()=>S.stats.answered,100,"L"],["学完一课","青铜","学完 1 个知识点",()=>S.stats.learned,1,"L"],
-["知识积累","白银","学完 6 个知识点",()=>S.stats.learned,6,"L"],["英语默写手","青铜","完成 1 次英语默写",()=>S.stats.dict,1,"L"],
-["口算新星","青铜","完成 1 轮口算",()=>S.stats.oral,1,"L"],
-["首次交卷","青铜","完成 1 次测试卷",()=>S.stats.exams,1,"R"],["及格线","白银","测试卷达到 60 分",()=>S.stats.best,60,"R"],
-["良好水平","黄金","测试卷达到 80 分",()=>S.stats.best,80,"R"],["学霸时刻","铂金","测试卷达到 95 分",()=>S.stats.best,95,"R"],
-["答对十题","青铜","累计答对 10 道",()=>S.stats.correct,10,"R"],["答对五十","白银","累计答对 50 道",()=>S.stats.correct,50,"R"],
-["错题清道夫","白银","错题集全部标记已掌握",()=>{const w=Object.values(S.wrong);return w.length&&w.every(x=>x.mastered)?1:0},1,"R"],
-["收藏家","青铜","收藏 3 道题",()=>Object.keys(S.fav).length,3,"R"],["全科探索","黄金","在 4 门科目答过题",()=>new Set(Object.values(S.wrong).map(w=>w.si).concat(Object.keys(S.mastery))).size,4,"R"]];
-function renderWalls(){const html=side=>ACH.filter(a=>a[5]===side).map(a=>{const cur=Math.min(a[3](),a[4]);const got=cur>=a[4];
- return `<div class="ach ${got?"got":""}"><div class="nm">${got?"🏅":"🔒"} ${a[0]} <span class="lv">${a[1]}</span></div>
- <div class="muted">${a[2]} · ${cur}/${a[4]}</div><div class="bar"><i style="width:${Math.round(cur/a[4]*100)}%"></i></div></div>`}).join("");
- $("wallLeft").innerHTML=html("L");$("wallRight").innerHTML=html("R")}
+/* ---------- shared bits ---------- */
+function qrSVG(seed){
+  var cells="",x,y,v=seed||7;
+  function rnd(){v=(v*1103515245+12345)%2147483648;return v/2147483648}
+  for(y=0;y<9;y++)for(x=0;x<9;x++){if(rnd()>0.52)cells+='<rect x="'+(x*4)+'" y="'+(y*4)+'" width="4" height="4"/>'}
+  function eye(ex,ey){return '<rect x="'+ex+'" y="'+ey+'" width="12" height="12" fill="#fff"/><rect x="'+ex+'" y="'+ey+'" width="12" height="12" fill="none" stroke="#222" stroke-width="3"/><rect x="'+(ex+4)+'" y="'+(ey+4)+'" width="4" height="4"/>'}
+  return '<svg viewBox="0 0 36 36" width="100%" height="100%" fill="#222" aria-label="二维码占位">'+cells+eye(0,0)+eye(24,0)+eye(0,24)+"</svg>";
+}
+function barsHTML(rows){
+  return rows.map(function(r){
+    var cls=r[1]<55?"low":(r[1]<75?"mid":"good");
+    return '<div class="bar-row"><span>'+r[0]+'</span><div class="bar"><i class="'+cls+'" data-w="'+r[1]+'"></i></div><span class="val">'+r[1]+"%</span></div>";
+  }).join("");
+}
+function animateBars(scope){requestAnimationFrame(function(){$$(".bar i[data-w]",scope).forEach(function(el){el.style.width=el.getAttribute("data-w")+"%"})})}
+function scanThen(wrapEl,btn,ms,done){
+  btn.disabled=true;var old=btn.textContent;btn.textContent="扫描识别中…";
+  wrapEl.classList.add("scanning");
+  setTimeout(function(){wrapEl.classList.remove("scanning");btn.disabled=false;btn.textContent=old;done()},ms);
+}
 
-/* ===== 首页 ===== */
-const LAB=[["🔍","凸透镜成像","拖动物距，看像的大小变化"],["📏","刻度尺读数","估读到分度值的下一位"],["🪝","弹簧测力计","拉力越大，弹簧伸长越长"]];
-let labIdx=0;
-function renderLab(){$("labStage").innerHTML=`<div class="big">${LAB[labIdx][0]}</div><b>${LAB[labIdx][1]}</b><div>${LAB[labIdx][2]}</div>
- <input type="range" min="1" max="100" value="50" style="width:70%" oninput="this.nextElementSibling.textContent='调节值 '+this.value"><span class="muted">调节值 50</span>`;
- $("labDots").innerHTML=LAB.map((_,i)=>`<span class="${i===labIdx?"on":""}" onclick="labIdx=${i};renderLab()"></span>`).join("")}
-setInterval(()=>{if($("homeView").style.display!=="none"){labIdx=(labIdx+1)%LAB.length;renderLab()}},4000);
-function homeStats(){const el=$("homeStats");if(el)el.textContent=S.stats.answered?`你已累计答题 ${S.stats.answered} 道，答对 ${S.stats.correct} 道，继续加油！`:""}
-function enterApp(){$("homeView").style.display="none";$("appView").style.display="block";$("aiFab").style.display="block";$("pet").style.display="block";
- renderWalls();setEntry(curEntry);window.scrollTo(0,0);
- if(!sessionStorage.getItem("welcomed")){sessionStorage.setItem("welcomed","1");openModal("logModal")}}
-function goHome(){$("appView").style.display="none";$("homeView").style.display="block";$("aiFab").style.display="none";$("pet").style.display="none";homeStats()}
+/* ================= 1. 试卷分析 ================= */
+var EXAM_QS=[
+ ["第1题 · 选择","有理数运算",1,"-8+5 计算正确"],
+ ["第2题 · 选择","整式加减",1,"合并同类项正确"],
+ ["第3题 · 填空","数轴与绝对值",0,"漏写正数解，审题不完整"],
+ ["第4题 · 计算","有理数混合运算",0,"-3² 符号处理错误"],
+ ["第5题 · 计算","整式化简求值",1,"去括号、合并均正确"],
+ ["第6题 · 解方程","一元一次方程",0,"移项未变号"],
+ ["第7题 · 应用题","方程应用 · 行程",0,"等量关系列对，解方程算错"],
+ ["第8题 · 几何","线段与角",1,"角度计算正确"]
+];
+function viewExam(m){
+ return vhead(m)+
+ '<section class="card"><h3>家长带孩子进店，先扫一份卷子</h3>'+
+ '<p class="sub">不用先报班、不用先买机器。把孩子最近的学校试卷拍照上传，几分钟出一份具体到知识点的诊断报告——家长自己看到漏洞在哪，试听转化自然容易。<span class="badge">招生邀约抓手</span></p>'+
+ '<div class="scanwrap" id="examScan"><div class="scanline"></div><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>'+
+ '<div class="paper"><div class="phead"><div class="grow"><h4>七年级数学 · 期中试卷（节选）</h4><div class="meta"><span>姓名：小明（演示）</span><span>满分 100</span><span>学校卷拍照上传</span></div></div></div>'+
+ '<p class="qtext">1. 计算 -8+5 的结果是（&nbsp;<span class="hand">C</span>&nbsp;）</p><p class="opts"><span>A. -13</span><span>B. 13</span><span>C. -3</span><span>D. 3</span></p>'+
+ '<p class="qtext">3. 数轴上与原点距离为 3 的点表示的数是 <span class="hand">-3</span></p>'+
+ '<p class="qtext">6. 解方程 2x-5=7，得 x=<span class="hand">1</span></p>'+
+ '<p class="qtext">7. 甲乙两地相距 180km……（过程略）答：<span class="hand">45km/h</span></p>'+
+ '</div></div>'+
+ '<div class="btnrow" style="margin-top:14px"><button class="btn" id="examBtn">上传整卷并分析</button><span style="font-size:12.5px;color:var(--mut)">演示：模拟拍照上传</span></div></section>'+
+ '<div id="examResult" class="hidden">'+
+ '<section class="card"><h3>诊断报告 · 小明</h3>'+
+ '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="score-big">62<small> / 100 分</small></div>'+
+ '<div style="font-size:13.5px;color:var(--mut);line-height:1.7">班级平均 74 分 · 排名后 30%<br>失分集中在 3 个知识点，不是「粗心」两个字能解释的。</div></div>'+
+ '<div class="statgrid"><div class="stat"><b>8 题</b><span>逐题批改完成</span></div><div class="stat"><b>4 题</b><span>答错并定位错因</span></div><div class="stat"><b>3 个</b><span>核心薄弱知识点</span></div></div>'+
+ '<div id="examList"></div></section>'+
+ '<section class="card"><h3>薄弱知识点与提升路径</h3><div id="examBars"></div>'+
+ '<div id="examPath"></div>'+
+ '<div class="btnrow" style="margin-top:12px"><button class="btn" id="examInvite">生成邀约话术卡</button><button class="btn ghost" data-go="hw">看作业批改怎么补</button></div>'+
+ '<div id="inviteCard" class="hidden" style="margin-top:13px"></div></section></div>';
+}
+function initExam(){
+ var btn=$("#examBtn");
+ btn.onclick=function(){
+  scanThen($("#examScan"),btn,3000,function(){
+   $("#examResult").classList.remove("hidden");
+   $("#examList").innerHTML=EXAM_QS.map(function(q,i){
+     return '<div class="rowitem"><span class="n">'+(i+1)+'</span><div><b>'+q[0]+"</b> <span class=\"ktag\">"+q[1]+"</span> "+
+       (q[2]?'<span style="color:var(--ok);font-weight:900">✓ 答对</span>':'<span style="color:var(--bad);font-weight:900">✗ 答错</span>')+
+       "<small>"+q[3]+"</small></div></div>"}).join("");
+   $("#examBars").innerHTML=barsHTML([["有理数运算",58],["一元一次方程",45],["整式加减",82],["几何初步",76],["数轴绝对值",50]]);
+   animateBars($("#examResult"));
+   $("#examPath").innerHTML=[
+     ["第 1 周","先补一元一次方程：移项变号专项 3 份纸质作业，错题自动进错题本。"],
+     ["第 2 周","有理数符号规则回炉：-3² 与 (-3)² 对比练，配合数轴绝对值漏解题型。"],
+     ["第 4 周","同难度复测卷一份，掌握度变化直接推给家长，续费有证据。"]
+   ].map(function(s,i){return '<div class="rowitem"><span class="n">'+(i+1)+'</span><div><b>'+s[0]+"</b><small>"+s[1]+"</small></div></div>"}).join("");
+   $("#examResult").scrollIntoView({behavior:"smooth",block:"start"});
+   toast("诊断报告已生成");
+  });
+ };
+ document.addEventListener("click",function(e){
+   if(e.target.id==="examInvite"){
+     var c=$("#inviteCard");c.classList.remove("hidden");
+     c.innerHTML='<div class="paper"><h4>给家长的一句话</h4><p class="qtext" style="margin-top:12px">「小明这次 62 分，问题不在粗心——方程移项、有理数符号、绝对值漏解，3 个漏洞占了失分的八成。我们先用 4 周把这 3 个补上，每周给您发一份掌握度周报，补没补上您自己看数据。」</p><p style="font-size:12px;color:#7a7462;margin:8px 0 0">演示话术 · 正式版可按机构语气定制</p></div>';
+     c.scrollIntoView({behavior:"smooth",block:"center"});
+   }
+ });
+}
 
-/* ===== 三入口 ===== */
-let curEntry="grade",curSubject=null,curStep=0;
-function setEntry(e){curEntry=e;document.querySelectorAll("[data-entry]").forEach(b=>b.classList.toggle("on",b.dataset.entry===e));
- if(e==="grade")renderGrade();else if(e==="general")renderGeneral();else renderEnglish()}
-function subjCard(si,extra){const s=SUBJECTS[si],p=subjProgress(si);
- return `<div class="card subjCard" onclick="openSubject('${si}')">
- <div class="subjHead"><div class="subjIcon" style="background:${s.color}">${s.icon}</div>
- <div><b style="font-size:18px">${s.name}</b><div class="muted">${extra||""}</div></div></div>
- <div class="small">知识点 ${p.total} 个 · 已测 ${p.got} 个 · 摸底 ${S.diagDone[si]?"已完成":"待摸底"}</div>
- <div class="bar"><i style="width:${p.pct}%"></i></div><div class="muted">平均掌握度 ${p.pct}%</div></div>`}
-function renderGrade(){const semIdx=SEMESTERS.indexOf(S.semester);
- const subs=semIdx<6?["math","chinese","english"]:semIdx<12?["math","chinese","english","politics","history"]:["math","chinese","english","physics","chemistry","politics","history"];
- $("entryBody").innerHTML=`
- <div class="row"><label>地区 <select onchange="S.region=this.value;S.book=REGION_BOOK[this.value]||'人教版';save();renderGrade()">
- ${REGIONS.map(r=>`<option ${r===S.region?"selected":""}>${r}</option>`).join("")}</select></label>
- <label>学期 <select onchange="S.semester=this.value;save();renderGrade()">
- ${SEMESTERS.map(r=>`<option ${r===S.semester?"selected":""}>${r}</option>`).join("")}</select></label>
- <label>教材版本 <select onchange="S.book=this.value;save();renderGrade()">
- ${BOOKS.map(r=>`<option ${r===S.book?"selected":""}>${r}</option>`).join("")}</select></label></div>
- <p class="small">已按 ${esc(S.region)} 自动匹配教材版本，版本对本板块所有学科统一生效，进度按版本独立记录。点科目卡进入 8 步学习流程。</p>
- <div class="grid">${subs.map(si=>subjCard(si,S.semester+" · "+S.book)).join("")}</div>`}
-function renderGeneral(){const stages=[["小学","一至六年级"],["初中上部","七至八年级"],["初中下部","九年级"],["高中","高一至高三"]];
- $("entryBody").innerHTML=`
- <div class="row"><label>教材版本 <select onchange="S.genBook=this.value;save();renderGeneral()">
- ${["沪教版五四制","人教版六三制"].map(r=>`<option ${r===S.genBook?"selected":""}>${r}</option>`).join("")}</select></label>
- <span class="small">切换版本后学段名称与进度独立</span></div>
- <div class="grid" style="margin:14px 0">${stages.map((st,i)=>{const pct=Math.round(Object.keys(SUBJECTS).reduce((a,si)=>a+subjProgress(si).pct,0)/7);
-  return `<div class="card"><b style="font-size:18px">${st[0]}</b><div class="small">${st[1]} · 7 科</div>
-  <div class="bar"><i style="width:${i===0?pct:0}%"></i></div><div class="muted">综合进度 ${i===0?pct:0}%</div></div>`}).join("")}</div>
- <div class="grid">${Object.keys(SUBJECTS).map(si=>subjCard(si,S.genBook)).join("")}</div>`}
-let enUnit=0,enTab="dict";
-function renderEnglish(){$("entryBody").innerHTML=`
- <div class="row"><label>教材版本 <select onchange="S.enBook=this.value;save();renderEnglish()">
- ${["沪教版","人教版","外研版"].map(r=>`<option ${r===S.enBook?"selected":""}>${r}</option>`).join("")}</select></label>
- <label>年级册次 <select><option>七年级上</option><option>七年级下</option><option>八年级上</option></select></label></div>
- <div class="grid" style="margin:14px 0">${EN_UNITS.map((u,i)=>`<div class="card subjCard" onclick="enUnit=${i};renderEnglish()">
-  <b>${u.title}</b><div class="small">${u.words.length} 个单词 · 课文 ${u.reading.length} 句</div>
-  <div class="bar"><i style="width:${i===enUnit?40:0}%"></i></div></div>`).join("")}</div>
- <div class="tabs">${[["dict","默写"],["read","读书"],["recite","背诵"],["exam","真题"]].map(t=>
-  `<button class="tab ${enTab===t[0]?"on":""}" onclick="enTab='${t[0]}';renderEnglish()">${t[1]}</button>`).join("")}</div>
- <div id="enBody"></div>`;
- renderEnBody()}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang="en-US";speechSynthesis.speak(u)}catch(e){}}
-function renderEnBody(){const u=EN_UNITS[enUnit],el=$("enBody");if(!el)return;
- if(enTab==="dict"){el.innerHTML=`<p class="small">先看单词表，点 🔊 听发音；然后在右边输入英文拼写，点「交卷判分」。</p>
- ${u.words.map((w,i)=>`<div class="wordRow"><div><b>${w[0]}</b> <span class="muted">${w[1]} ${w[2]} ${w[3]}</span>
- <button class="btn ghost small" onclick="speak('${w[0]}')">🔊</button></div>
- <input type="text" id="dict_${i}" placeholder="默写英文" autocomplete="off"></div>`).join("")}
- <div class="row" style="margin-top:14px"><button class="btn" onclick="gradeDict()">交卷判分</button><span id="dictResult"></span></div>`}
- else if(enTab==="read"){el.innerHTML=u.reading.map(s=>`<div class="wordRow"><div style="font-size:17px">${esc(s)}</div>
- <button class="btn ghost small" onclick="speak(${JSON.stringify(s)})">🔊 朗读</button></div>`).join("")+
- `<button class="btn" style="margin-top:12px" onclick="speak(${JSON.stringify(u.reading.join(" "))})">全文朗读</button>`}
- else if(enTab==="recite"){el.innerHTML=`<p class="small">挖空背诵：根据中文提示补全句子。</p>`+
- u.reading.map((s,i)=>{const words=s.replace(".","").split(" ");const blank=words[words.length-1];
-  return `<div class="wordRow"><div>${esc(words.slice(0,-1).join(" "))} <b>____</b>.</div>
-  <span class="row"><input type="text" id="rec_${i}" placeholder="填最后一个词">
-  <button class="btn ghost small" onclick="checkRecite(${i},'${blank}')">检查</button><span id="recR_${i}"></span></span></div>`}).join("")}
- else{el.innerHTML=`<p class="small">单元真题（示例）：</p><div id="enExam"></div>`;
-  startQuiz("enexam","english",allQ("english").slice(0,6),$("enExam"))}}
-function gradeDict(){const u=EN_UNITS[enUnit];let ok=0;
- u.words.forEach((w,i)=>{const inp=$("dict_"+i);const good=inp.value.trim().toLowerCase()===w[0].toLowerCase();
-  inp.style.borderColor=good?"#16a34a":"#dc2626";if(good)ok++});
- S.stats.dict++;S.stats.answered+=u.words.length;S.stats.correct+=ok;save();renderWalls();
- $("dictResult").innerHTML=`<b>默写得分 ${ok}/${u.words.length}</b>${ok===u.words.length?"，全对，太棒了！":"，红框的是拼错的，再记一记。"}`}
-function checkRecite(i,ans){const v=$("rec_"+i).value.trim().toLowerCase();
- $("recR_"+i).textContent=v===ans.toLowerCase()?"✓ 正确":"✗ 应填 "+ans}
-/* ===== 科目 8 步 ===== */
-const STEPS=["① 摸底测试","② 掌握度地图","③ 按知识点学习","④ 变式练习","⑤ 基础测试卷","⑥ 口算/背诵","⑦ 错题集","⑧ 题库刷题"];
-function openSubject(si){curSubject=si;curStep=0;renderSubject();
- $("subjectZone").scrollIntoView({behavior:"smooth"})}
-function renderSubject(){const s=SUBJECTS[curSubject];
- $("subjectZone").innerHTML=`<div class="card">
- <div class="row" style="justify-content:space-between"><div class="subjHead" style="margin:0">
- <div class="subjIcon" style="background:${s.color}">${s.icon}</div>
- <div><b style="font-size:20px">${s.name}</b><div class="muted">8 步学习流程 · 先摸底再补弱</div></div></div>
- <button class="btn ghost small" onclick="curSubject=null;document.getElementById('subjectZone').innerHTML=''">返回科目列表</button></div>
- <div class="steps">${STEPS.map((t,i)=>`<button class="step ${i===curStep?"on":""}" onclick="curStep=${i};renderSubject()">${t}</button>`).join("")}</div>
- <div id="stepBody"></div></div>`;
- renderStep()}
-function renderStep(){const el=$("stepBody"),si=curSubject;
- if(curStep===0){const qs=[];SUBJECTS[si].kps.forEach((kp,ki)=>kp.qs.slice(0,2).forEach((q,qi)=>qs.push({id:qid(si,ki,qi),si,ki,kp:kp.name,q})));
-  el.innerHTML=`<p class="small">共 ${qs.length} 题，逐题作答，不会可以跳过。交卷后出诊断报告，按知识点归因。</p><div id="quizZone"></div>`;
-  startQuiz("diag",si,qs,$("quizZone"))}
- else if(curStep===1){const p=subjProgress(si);
-  el.innerHTML=`<div class="row"><span class="badge">知识点 ${p.total} 个</span><span class="badge ok">已测 ${p.got} 个</span>
-  <span class="badge mid">平均掌握度 ${p.pct}%</span></div>`+
-  SUBJECTS[si].kps.map((kp,ki)=>{const m=mastery(si,ki);
-   const st=m==null?["未测",""]:m<60?["薄弱","weak"]:m<85?["提升中","mid"]:["已掌握","ok"];
-   return `<div class="kpRow"><div class="grow"><b>${ki+1}. ${kp.name}</b>
-   <div class="bar"><i style="width:${m||0}%"></i></div></div>
-   <span>${m==null?"—":m+"%"}</span><span class="badge ${st[1]}">${st[0]}</span>
-   <button class="btn ghost small" onclick="curStep=2;renderSubject();setTimeout(()=>showLesson(${ki}),50)">去学习</button></div>`}).join("")}
- else if(curStep===2){el.innerHTML=SUBJECTS[si].kps.map((kp,ki)=>`<div class="kpRow">
-  <div class="grow"><b>${ki+1}. ${kp.name}</b> ${S.learned[si+"_"+ki]?'<span class="badge ok">已学完</span>':""}</div>
-  <button class="btn small" onclick="showLesson(${ki})">学习</button></div>`).join("")+`<div id="lessonZone"></div>`}
- else if(curStep===3){const qs=shuffle(allQ(si)).slice(0,8);
-  el.innerHTML=`<p class="small">变式练习：逐题作答，即时判分，答错自动进错题集。</p><div id="quizZone"></div>`;
-  startQuiz("variant",si,qs,$("quizZone"))}
- else if(curStep===4){renderExam(el,si)}
- else if(curStep===5){if(si==="math"||si==="physics"||si==="chemistry")renderOral(el);
-  else el.innerHTML=`<h3>背诵 · 作文 · 听力</h3><p class="small">${si==="english"?"听句子，选出听到的单词（点播放）":"背诵提示：先理解句意，再遮住下句默写。"} </p><div id="quizZone"></div>`,
-  startQuiz("recite",si,shuffle(allQ(si)).slice(0,5),$("quizZone"))}
- else if(curStep===6){renderWrong(el,si)}
- else{renderBank(el,si)}}
-function showLesson(ki){const kp=SUBJECTS[curSubject].kps[ki],z=$("lessonZone");if(!z)return;
- z.innerHTML=`<div class="card" style="background:#f8fafc;margin-top:14px"><h3>${ki+1}. ${kp.name}</h3>
- <p style="line-height:1.85">${kp.lesson}</p><p class="small">${kp.example}</p>
- <div class="row"><button class="btn small" onclick="markLearned(${ki})">标记学完</button>
- <button class="btn ghost small" ${ki===0?"disabled":""} onclick="showLesson(${ki-1})">上一知识点</button>
- <button class="btn ghost small" ${ki>=SUBJECTS[curSubject].kps.length-1?"disabled":""} onclick="showLesson(${ki+1})">下一知识点</button>
- <button class="btn ghost small" onclick="curStep=3;renderSubject()">去做变式练习</button></div></div>`;
- z.scrollIntoView({behavior:"smooth",block:"nearest"})}
-function markLearned(ki){const key=curSubject+"_"+ki;
- if(!S.learned[key]){S.learned[key]=1;S.stats.learned++}
- const m=mastery(curSubject,ki);setMastery(curSubject,ki,Math.max(m||0,60));save();renderWalls();renderStep();
- setTimeout(()=>showLesson(ki),30)}
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ================= 2. 作业批改（组卷→作答→批改→报告） ================= */
+var HW_QS=[
+ {t:"选择题",k:"有理数",q:"计算 (-2)+5 的结果是",opts:["A. -7","B. -3","C. 3","D. 7"],hand:"C",rec:"C",std:"C",ok:1,conf:99},
+ {t:"填空题",k:"有理数",q:"数轴上与原点距离为 2 的点表示的数是 ___",hand:"-2",rec:"-2",std:"2 或 -2",ok:0,err:"审题错误",why:"只写了负数解，漏掉正数 2。",conf:97},
+ {t:"计算题",k:"有理数",q:"计算：-3² + (-2)³",hand:"9-8=1",rec:"9-8=1",std:"-17",ok:0,err:"概念不懂",why:"-3² 应为 -9，误算成 9，符号规则没吃透。",conf:96},
+ {t:"整式化简",k:"整式加减",q:"化简：2(a-b)+3b",hand:"2a+b",rec:"2a+b",std:"2a+b",ok:1,conf:98},
+ {t:"解方程",k:"一元一次方程",q:"解方程：3x-7=8",hand:"x=3",rec:"x=3",std:"x=5",ok:0,err:"计算粗心",why:"移项得 3x=15，最后一步除法算错。",conf:98},
+ {t:"应用题",k:"一元一次方程",q:"一本书打八折后售价 24 元，原价多少元？（列方程解答）",hand:"设原价x元 0.8x=24 x=30 答：30元",rec:"0.8x=24，x=3?（末位字迹潦草）",std:"x=30",ok:-1,conf:61,why:"解题过程完整，但末位数字字迹潦草，识别拿不准。"}
+];
+var reviewState=null; // null | true | false
+function viewHW(m){
+ return vhead(m)+
+ '<div class="stepdots"><b>① 老师组卷</b> → ② 打印作答 → ③ 拍照批改 → ④ 学情报告</div>'+
 
-/* ===== 答题引擎 ===== */
-let session=null;
-function startQuiz(mode,si,qs,zone){session={mode,si,qs,idx:0,answers:{},judged:{},zone};renderQuiz()}
-function qOptionsHtml(item,sel,judged){const q=item.q;
- if(q.t==="f")return `<div class="row"><input type="text" id="fillInput" placeholder="输入你的答案" value="${esc(sel??"")}" ${judged?"disabled":""}>
- ${judged?"":'<button class="btn small" onclick="answerFill()">确认</button>'}</div>`;
- const opts=q.t==="j"?["正确","错误"]:q.o;
- return opts.map((o,i)=>{let cls="opt";if(sel===i)cls+=" sel";
-  if(judged&&i===q.a)cls+=" right";if(judged&&sel===i&&i!==q.a)cls+=" wrong";
-  return `<button class="${cls}" ${judged?"disabled":""} onclick="answerChoice(${i})">${"ABCD"[i]}. ${esc(o)}</button>`}).join("")}
-function renderQuiz(){const s=session;if(!s||!s.zone)return;const item=s.qs[s.idx],q=item.q;
- const judged=s.judged[item.id],sel=s.answers[item.id];
- s.zone.innerHTML=`
- <div class="row" style="justify-content:space-between"><span class="badge">${esc(item.kp)}</span>
- <span class="muted">第 ${s.idx+1} / ${s.qs.length} 题 · ${q.t==="c"?"选择题":q.t==="f"?"填空题":"判断题"} · ${q.d}</span></div>
- <div class="bar"><i style="width:${(s.idx+1)/s.qs.length*100}%"></i></div>
- <div class="qstem">${esc(q.s)}</div>
- ${qOptionsHtml(item,sel,judged)}
- ${judged?`<div class="feedback ${judged.ok?"ok":"no"}">${judged.ok?"✓ 回答正确！":"✗ 回答错误。正确答案："+esc(ansText(item))}<br><span class="small">解析：${esc(q.e)}</span></div>`:""}
- <div class="row" style="margin-top:14px">
-  <button class="btn ghost small" ${s.idx===0?"disabled":""} onclick="session.idx--;renderQuiz()">上一题</button>
-  <button class="btn ghost small" onclick="skipQ()">不会，跳过</button>
-  ${s.idx<s.qs.length-1?`<button class="btn small" onclick="session.idx++;renderQuiz()">下一题</button>`
-   :`<button class="btn orange" onclick="submitQuiz()">${s.mode==="diag"?"交卷看诊断":"完成本轮"}</button>`}
-  ${s.mode==="diag"&&s.idx<s.qs.length-1?`<button class="btn orange small" onclick="submitQuiz()">提前交卷</button>`:""}
- </div>`}
-function answerChoice(i){const s=session,item=s.qs[s.idx];s.answers[item.id]=i;
- if(s.mode!=="diag"){const ok=judge(item,i);s.judged[item.id]={ok};record(item,ok)}
- renderQuiz()}
-function answerFill(){const s=session,item=s.qs[s.idx];const v=$("fillInput").value;s.answers[item.id]=v;
- if(s.mode!=="diag"){const ok=judge(item,v);s.judged[item.id]={ok};record(item,ok)}
- renderQuiz()}
-function skipQ(){const s=session;if(s.idx<s.qs.length-1){s.idx++;renderQuiz()}else submitQuiz()}
-function submitQuiz(){const s=session;let okCount=0;const perKp={};
- s.qs.forEach(item=>{const has=item.id in s.answers;const ok=has&&judge(item,s.answers[item.id]);
-  if(s.mode==="diag"&&has)record(item,ok);
-  if(ok)okCount++;perKp[item.kp]=perKp[item.kp]||{ok:0,total:0};perKp[item.kp].total++;if(ok)perKp[item.kp].ok++});
- if(s.mode==="diag")S.diagDone[s.si]=1;save();renderWalls();
- const score=Math.round(okCount/s.qs.length*100);
- s.zone.innerHTML=`<div style="text-align:center;padding:10px">
- <div class="scoreBig">${score} 分</div><p>答对 ${okCount} / ${s.qs.length} 题</p></div>
- <h3>${s.mode==="diag"?"诊断报告 · 按知识点归因":"本轮小结"}</h3>
- ${Object.entries(perKp).map(([kp,v])=>{const pct=Math.round(v.ok/v.total*100);
-  return `<div class="kpRow"><div class="grow"><b>${esc(kp)}</b><div class="bar"><i style="width:${pct}%"></i></div></div>
-  <span>${v.ok}/${v.total}</span><span class="badge ${pct<60?"weak":pct<100?"mid":"ok"}">${pct<60?"薄弱，先补这里":pct<100?"基本掌握":"已掌握"}</span></div>`}).join("")}
- <div class="row" style="margin-top:16px">
- <button class="btn" onclick="curStep=1;renderSubject()">看掌握度地图</button>
- <button class="btn ghost" onclick="curStep=2;renderSubject()">按知识点学习</button>
- <button class="btn ghost" onclick="curStep=6;renderSubject()">看错题集</button></div>`}
+ '<section class="card"><h3>① 老师组卷 · 七年级数学</h3><p class="sub">勾选知识点，系统按题库组一份针对性作业。答题纸带二维码对位、每题固定答题框——这是批改准的前提。</p>'+
+ '<div class="kcheck" id="kChecks">'+
+ ["有理数","整式加减","一元一次方程","几何初步"].map(function(k,i){
+   return '<label><input type="checkbox" value="'+k+'"'+(i<3?" checked":"")+">"+k+"</label>"}).join("")+
+ '</div><div class="btnrow" style="margin-top:13px"><button class="btn" id="genPaper">生成作业预览</button><span id="genHint" style="font-size:13px;color:var(--mut)"></span></div>'+
+ '<div id="paperPreview" class="hidden" style="margin-top:15px"></div></section>'+
 
-/* ===== 测试卷 ===== */
-let examQs=[];
-function renderExam(el,si){examQs=shuffle(allQ(si)).slice(0,10);
- el.innerHTML=`<p class="small">整卷 ${examQs.length} 题，全部答完点交卷出分，附逐题解析。</p>`+
- examQs.map((item,i)=>`<div class="card" style="margin-bottom:12px;background:#fcfdff">
- <div class="row"><span class="badge">${esc(item.kp)}</span><span class="muted">第 ${i+1} 题</span></div>
- <div class="qstem">${esc(item.q.s)}</div><div id="examQ_${i}">${examOptions(item,i)}</div></div>`).join("")+
- `<button class="btn orange" onclick="submitExam()">交卷出分</button><div id="examResult"></div>`}
-function examOptions(item,i){const q=item.q;
- if(q.t==="f")return `<input type="text" id="examFill_${i}" placeholder="输入答案">`;
- const opts=q.t==="j"?["正确","错误"]:q.o;
- return opts.map((o,j)=>`<button class="opt" id="examOpt_${i}_${j}" onclick="pickExam(${i},${j})">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}
-let examAns={};
-function pickExam(i,j){examAns[i]=j;examQs[i].q.o.concat(["",""]).forEach((_,k)=>{const b=$("examOpt_"+i+"_"+k);if(b)b.classList.toggle("sel",k===j)})}
-function submitExam(){let ok=0;const perKp={};
- examQs.forEach((item,i)=>{const v=item.q.t==="f"?($("examFill_"+i)||{}).value:examAns[i];
-  const good=v!==undefined&&v!==""&&judge(item,v);if(good)ok++;record(item,!!good);
-  perKp[item.kp]=perKp[item.kp]||{ok:0,total:0};perKp[item.kp].total++;if(good)perKp[item.kp].ok++;
-  const zone=$("examQ_"+i);if(zone)zone.innerHTML+=`<div class="feedback ${good?"ok":"no"}">${good?"✓ 正确":"✗ 错误，正确答案："+esc(ansText(item))}<br><span class="small">${esc(item.q.e)}</span></div>`});
- const score=Math.round(ok/examQs.length*100);
- S.stats.exams++;S.stats.best=Math.max(S.stats.best,score);save();renderWalls();
- $("examResult").innerHTML=`<div class="card" style="text-align:center;margin-top:16px">
- <div class="scoreBig">${score} 分</div><p>答对 ${ok}/${examQs.length} 题 · 历史最高 ${S.stats.best} 分</p>
- ${Object.entries(perKp).map(([kp,v])=>`<span class="badge ${v.ok<v.total?"weak":"ok"}" style="margin:3px">${esc(kp)} ${v.ok}/${v.total}</span>`).join("")}
- </div>`;examAns={};$("examResult").scrollIntoView({behavior:"smooth"})}
+ '<section class="card"><h3>② 学生纸上作答（模拟照片）</h3><p class="sub">孩子在机构照常纸上写，专注度不打折。下面是小明写完的作业纸：</p>'+
+ '<div class="scanwrap" id="hwScan"><div class="scanline"></div><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>'+
+ '<div class="paper"><div class="phead"><div class="grow"><h4>七年级数学 · 针对性作业</h4><div class="meta"><span>姓名：小明（演示）</span><span>班级：周三晚托 A 班</span><span>用时 18 分钟</span></div></div><div class="qr">'+qrSVG(11)+'</div></div>'+
+ HW_QS.map(function(q,i){
+   return '<p class="qtext"><b>'+(i+1)+'.</b> ['+q.t+"] "+q.q+"</p>"+
+     (q.opts?'<p class="opts">'+q.opts.map(function(o){return "<span>"+o+"</span>"}).join("")+"</p>":"")+
+     '<div class="ansbox"><span class="lbl">答题框</span><span class="hand">'+esc(q.hand)+"</span></div>";
+ }).join("")+
+ '</div></div>'+
+ '<div class="btnrow" style="margin-top:14px"><button class="btn" id="gradeBtn">拍照上传 · 自动批改</button><span style="font-size:12.5px;color:var(--mut)">选择 / 填空 / 计算自动判，拿不准的标黄</span></div></section>'+
 
-/* ===== 口算 ===== */
-let oral={left:0,ok:0,total:0,a:0,b:0,op:"+",timer:null};
-function renderOral(el){el.innerHTML=`<h3>限时口算</h3><p class="small">60 秒一轮，输入答案回车或点确认，统计正确率。</p>
- <div id="oralZone"><button class="btn orange" onclick="startOral()">开始一轮</button></div>`}
-function oralNext(){oral.a=3+Math.floor(Math.random()*47);oral.b=3+Math.floor(Math.random()*47);
- oral.op=["+","−","×"][Math.floor(Math.random()*3)];if(oral.op==="×"){oral.a=3+Math.floor(Math.random()*9);oral.b=3+Math.floor(Math.random()*9)}
- if(oral.op==="−"&&oral.b>oral.a)[oral.a,oral.b]=[oral.b,oral.a];
- $("oralZone").innerHTML=`<div class="row"><span class="badge">剩余 ${oral.left} 秒</span>
- <span class="muted">已答 ${oral.total} · 答对 ${oral.ok}</span></div>
- <div class="qstem" style="font-size:30px">${oral.a} ${oral.op} ${oral.b} = ?</div>
- <div class="row"><input type="text" id="oralInput" inputmode="numeric" placeholder="答案"
- onkeydown="if(event.key==='Enter')oralAnswer()"><button class="btn" onclick="oralAnswer()">确认</button></div>`;
- $("oralInput").focus()}
-function startOral(){oral={left:60,ok:0,total:0,a:0,b:0,op:"+",timer:null};oralNext();
- oral.timer=setInterval(()=>{oral.left--;if(oral.left<=0){clearInterval(oral.timer);oralDone()}
-  else{const z=$("oralZone");if(z&&z.querySelector(".badge"))z.querySelector(".badge").textContent="剩余 "+oral.left+" 秒"}},1000)}
-function oralAnswer(){const v=Number($("oralInput").value);
- const ans=oral.op==="+"?oral.a+oral.b:oral.op==="−"?oral.a-oral.b:oral.a*oral.b;
- oral.total++;if(v===ans)oral.ok++;oralNext()}
-function oralDone(){S.stats.oral++;S.stats.answered+=oral.total;S.stats.correct+=oral.ok;save();renderWalls();
- const rate=oral.total?Math.round(oral.ok/oral.total*100):0;
- $("oralZone").innerHTML=`<div class="scoreBig">${oral.ok} 题</div>
- <p>本轮答 ${oral.total} 题，答对 ${oral.ok} 题，正确率 ${rate}%</p>
- <button class="btn orange" onclick="startOral()">再来一轮</button>`}
+ '<div id="gradeResult" class="hidden"><section class="card" style="background:transparent;border:0;box-shadow:none;padding:0">'+
+ '<h3 style="font-size:16px;margin:2px 2px 4px">③ 批改结果</h3><p class="sub" style="margin:0 2px 12px" id="gradeSummary"></p><div id="gradeList"></div></section>'+
+ '<section class="card"><h3>④ 个人学情报告 · 小明</h3><p class="sub">批改完数据自动留存，薄弱点画像随每一份作业更新。</p><div id="hwBars"></div>'+
+ '<h3 style="margin-top:16px">薄弱点排序</h3><div id="weakList"></div>'+
+ '<h3 style="margin-top:16px">错题已自动进错题本</h3><div id="hwWrong"></div>'+
+ '<div class="btnrow" style="margin-top:13px"><button class="btn" data-go="book">去错题本看再练题</button><button class="btn ghost" data-go="chart">看家长周报</button></div>'+
+ '<p class="sub" style="margin:13px 0 0"><b style="color:var(--ink)">下一份针对性作业建议：</b>一元一次方程变式 4 题 + 有理数符号规则 3 题 + 绝对值漏解题型 2 题，明日晚托打印发放。</p>'+
+ '</section></div>';
+}
+function paperPreviewHTML(ks){
+ var qs=HW_QS.filter(function(q){return ks.indexOf(q.k)>=0});
+ if(!qs.length)qs=HW_QS.slice(0,3);
+ return '<div class="paper"><div class="phead"><div class="grow"><h4>七年级数学 · 针对性作业（打印版）</h4><div class="meta"><span>姓名：______</span><span>知识点：'+ks.join(" / ")+'</span><span>共 '+qs.length+' 题</span></div></div><div class="qr">'+qrSVG(23)+'</div></div>'+
+  qs.map(function(q,i){return '<p class="qtext"><b>'+(i+1)+'.</b> ['+q.t+"] "+q.q+"</p>"+
+    (q.opts?'<p class="opts">'+q.opts.map(function(o){return "<span>"+o+"</span>"}).join("")+"</p>":"")+
+    '<div class="ansbox"><span class="lbl">在此框内作答</span></div>'}).join("")+
+  '<p style="font-size:11.5px;color:#9a937a;margin:4px 0 0">二维码记录学生与题目对应关系，拍照后自动对位切题；答案写在框内识别最准。</p></div>'+
+  '<div class="btnrow" style="margin-top:12px"><button class="btn sm" id="printPaper">打印作业纸</button><span style="font-size:12.5px;color:var(--mut)">演示版生成打印版式，正式版连接机构打印机</span></div>';
+}
+function renderGrade(){
+ var list=$("#gradeList");
+ list.innerHTML=HW_QS.map(function(q,i){
+   var state=q.ok===1?"ok":(q.ok===0?"bad":"warn");
+   var mark=q.ok===1?"✓":(q.ok===0?"✗":"?");
+   var extra="";
+   if(q.ok===-1){
+     if(reviewState===null){
+       extra='<div class="btnrow" style="margin-top:10px"><span style="font-size:13px;font-weight:700;color:var(--warn)">待老师复核：</span>'+
+        '<button class="btn sm" id="revOk">判对 ✓</button><button class="btn sm plain" id="revBad">判错 ✗</button></div>';
+     }else{
+       state=reviewState?"ok":"bad";mark=reviewState?"✓":"✗";
+       extra='<p class="gbody"><b>老师复核结果：'+(reviewState?"判对":"判错")+'</b>，已同步更新学情报告。</p>';
+     }
+   }
+   return '<div class="grow-item '+state+'" data-i="'+i+'"><div class="gtop"><span class="mark '+state+'">'+mark+'</span>'+
+     "<b>第"+(i+1)+"题 · "+q.t+'</b><span class="ktag">'+q.k+"</span>"+
+     (q.err?'<span class="etag">'+q.err+"</span>":"")+
+     (q.ok===-1&&reviewState===null?'<span class="badge">待老师复核</span>':"")+
+     '<span class="conf">识别置信度 '+q.conf+"%</span></div>"+
+     '<p class="gbody">识别答案：<b>'+esc(q.rec)+"</b>　标准答案：<b>"+esc(q.std)+"</b>"+
+     (q.why?"<br>"+q.why:"")+"</p>"+extra+"</div>";
+ }).join("");
+ $$(".grow-item",list).forEach(function(el,i){setTimeout(function(){el.classList.add("show")},i*260)});
+ var correct=HW_QS.filter(function(q){return q.ok===1}).length+(reviewState===true?1:0);
+ var pending=reviewState===null?1:0;
+ $("#gradeSummary").textContent="共 6 题：答对 "+correct+" 题，答错 "+(6-correct-pending)+" 题"+(pending?"，1 题标黄待老师复核（字迹潦草，系统不硬判）":"，复核已完成")+"。判分靠标准答案与规则比对，AI 只负责读出孩子写了什么。";
+ var okBtn=$("#revOk"),badBtn=$("#revBad");
+ if(okBtn)okBtn.onclick=function(){reviewState=true;renderGrade();renderHWReport();toast("已判对，学情报告已更新")};
+ if(badBtn)badBtn.onclick=function(){reviewState=false;renderGrade();renderHWReport();toast("已判错，该题已进错题本")};
+}
+function renderHWReport(){
+ $("#hwBars").innerHTML=barsHTML([["有理数",52],["整式加减",84],["一元一次方程",reviewState===false?44:58],["几何初步",71]]);
+ animateBars($("#gradeResult"));
+ $("#weakList").innerHTML=[
+   ["有理数符号规则","-3² 与 (-3)² 混淆，近 3 份作业错 4 次——最优先补"],
+   ["一元一次方程","移项与最后一步计算各错 1 次，流程对、收尾不稳"],
+   ["审题完整性","绝对值类题目漏写一解，已连续出现 2 次"]
+ ].map(function(w,i){return '<div class="rowitem"><span class="n">'+(i+1)+'</span><div><b>'+w[0]+"</b><small>"+w[1]+"</small></div></div>"}).join("");
+ var wrong=HW_QS.map(function(q,i){return [q,i]}).filter(function(p){return p[0].ok===0||(p[0].ok===-1&&reviewState===false)});
+ $("#hwWrong").innerHTML=wrong.map(function(p){
+   return '<div class="rowitem"><span class="n">'+(p[1]+1)+'</span><div>'+p[0].q+' <span class="ktag">'+p[0].k+"</span>"+
+     (p[0].err?' <span class="etag">'+p[0].err+"</span>":"")+"<small>正确答案："+esc(p[0].std)+" · 已按知识点归档</small></div></div>"}).join("");
+}
+function initHW(){
+ $("#genPaper").onclick=function(){
+   var ks=$$("#kChecks input:checked").map(function(i){return i.value});
+   if(!ks.length){toast("先勾选至少一个知识点");return}
+   var p=$("#paperPreview");p.classList.remove("hidden");p.innerHTML=paperPreviewHTML(ks);
+   $("#genHint").textContent="已按 "+ks.length+" 个知识点组卷";
+   $("#printPaper").onclick=function(){toast("演示：打印版式已生成，正式版一键连接打印机")};
+   p.scrollIntoView({behavior:"smooth",block:"center"});
+ };
+ $("#gradeBtn").onclick=function(){
+   var btn=this;
+   scanThen($("#hwScan"),btn,3000,function(){
+     $("#gradeResult").classList.remove("hidden");
+     renderGrade();renderHWReport();
+     $("#gradeResult").scrollIntoView({behavior:"smooth",block:"start"});
+     toast("批改完成：5 题自动判完，1 题标黄待复核");
+   });
+ };
+}
 
-/* ===== 错题集 / 题库 ===== */
-function renderWrong(el,si){const list=Object.values(S.wrong).filter(w=>w.si===si);
- if(!list.length){el.innerHTML=`<p class="small">🎉 ${SUBJECTS[si].name}错题集是空的。做摸底或练习答错的题会自动收录到这里。</p>`;return}
- el.innerHTML=`<p class="small">共 ${list.length} 道错题，重做答对自动标记已掌握。</p>`+list.map(w=>{
-  const item=allQ(si).find(x=>x.id===w.id);if(!item)return"";
-  return `<div class="card" style="margin-bottom:12px"><div class="row"><span class="badge">${esc(w.kp)}</span>
-  <span class="muted">错 ${w.times} 次</span>${w.mastered?'<span class="badge ok">已掌握</span>':""}</div>
-  <div class="qstem">${esc(item.q.s)}</div><div id="wrong_${w.id}">${bankOptions(item,"wrong")}</div>
-  <button class="btn ghost small" onclick="markWrongMastered('${w.id}')">标记已掌握</button></div>`}).join("")}
-function markWrongMastered(id){if(S.wrong[id])S.wrong[id].mastered=true;save();renderWalls();renderStep()}
-function bankOptions(item,prefix){const q=item.q;
- if(q.t==="f")return `<div class="row"><input type="text" id="${prefix}Fill_${item.id}" placeholder="输入答案">
- <button class="btn small" onclick="judgeBank('${item.id}','${prefix}')">判分</button><span id="${prefix}R_${item.id}"></span></div>`;
- const opts=q.t==="j"?["正确","错误"]:q.o;
- return opts.map((o,i)=>`<button class="opt" onclick="judgeBankChoice('${item.id}',${i},'${prefix}',this)">${"ABCD"[i]}. ${esc(o)}</button>`).join("")+
- `<div id="${prefix}R_${item.id}"></div>`}
-function findItem(id){for(const si of Object.keys(SUBJECTS)){const f=allQ(si).find(x=>x.id===id);if(f)return f}return null}
-function judgeBank(id,prefix){const item=findItem(id);const v=$(prefix+"Fill_"+id).value;const ok=judge(item,v);record(item,ok);
- $(prefix+"R_"+id).innerHTML=ok?"✓ 正确":"✗ 答案："+esc(ansText(item))+"。"+esc(item.q.e)}
-function judgeBankChoice(id,i,prefix,btn){const item=findItem(id);const ok=judge(item,i);record(item,ok);
- btn.classList.add(ok?"right":"wrong");
- $(prefix+"R_"+id).innerHTML=`<div class="feedback ${ok?"ok":"no"}">${ok?"✓ 正确":"✗ 答案："+esc(ansText(item))}<br><span class="small">${esc(item.q.e)}</span></div>`}
-function renderBank(el,si){el.innerHTML=`
- <div class="row"><label>题型 <select id="bankType" onchange="drawBank('${si}')">
- <option value="">全部</option><option value="c">选择</option><option value="f">填空</option><option value="j">判断</option></select></label>
- <label>难度 <select id="bankDiff" onchange="drawBank('${si}')">
- <option value="">全部</option><option>基础</option><option>提高</option></select></label>
- <label>知识点 <select id="bankKp" onchange="drawBank('${si}')"><option value="">全部</option>
- ${SUBJECTS[si].kps.map(k=>`<option>${k.name}</option>`).join("")}</select></label></div>
- <div id="bankList" style="margin-top:14px"></div>`;drawBank(si)}
-function drawBank(si){const t=$("bankType").value,d=$("bankDiff").value,k=$("bankKp").value;
- const list=allQ(si).filter(x=>(!t||x.q.t===t)&&(!d||x.q.d===d)&&(!k||x.kp===k));
- $("bankList").innerHTML=list.length?list.map(item=>`<div class="card" style="margin-bottom:12px">
- <div class="row" style="justify-content:space-between"><span><span class="badge">${esc(item.kp)}</span>
- <span class="muted">${item.q.d}</span></span>
- <button class="btn ghost small" onclick="toggleFav('${item.id}',this)">${S.fav[item.id]?"★ 已收藏":"☆ 收藏"}</button></div>
- <div class="qstem">${esc(item.q.s)}</div>${bankOptions(item,"bank")}</div>`).join("")
- :`<p class="small">没有符合筛选的题目，换个条件试试。</p>`}
-function toggleFav(id,btn){if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();renderWalls();
- btn.textContent=S.fav[id]?"★ 已收藏":"☆ 收藏"}
-/* ===== 弹窗 / 登录 / AI / 宠物 ===== */
-function openModal(id){$(id).classList.add("show");if(id==="aiModal")loadAi()}
-function closeModal(id){$(id).classList.remove("show")}
-document.querySelectorAll(".modalBg").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
-function openBook(){openModal("bookModal")}
-let loginMode="cloud";
-function loginTab(m){loginMode=m;$("tabCloud").classList.toggle("on",m==="cloud");$("tabLocal").classList.toggle("on",m==="local");
- $("loginHint").textContent=m==="cloud"?"云端账号：手机号 + 密码，进度跨设备同步（演示版在本机模拟）。":"本机账号：用户名 + 密码，只存在这台设备。"}
-function doLogin(){const name=$("loginName").value.trim(),pw=$("loginPw").value;
- if(!name||pw.length<4){$("loginMsg").textContent="请填账号，密码至少 4 位。";return}
- S.user=name;save();$("loginBtn").textContent="👤 "+name;
- $("loginMsg").textContent="登录成功（演示版账号保存在本机），进度已与账号绑定。";
- setTimeout(()=>closeModal("loginModal"),700)}
-function restartAll(){if(!confirm("确定重新开始吗？本机学习记录、错题和成就进度都会清空。"))return;
- localStorage.removeItem("learnDemoV1");load();curSubject=null;$("subjectZone").innerHTML="";
- $("loginBtn").textContent="登录 / 注册";renderWalls();setEntry(curEntry);homeStats();alert("已清空，可以重新开始啦。")}
-function aiPresetChange(){const p=AI_PRESETS[$("aiPreset").value];$("aiUrl").value=p[0];$("aiModel").value=p[1]}
-function loadAi(){try{const c=JSON.parse(localStorage.getItem("learnDemoAi")||"null");
- if(c){$("aiPreset").value=c.preset;$("aiUrl").value=c.url;$("aiKey").value=c.key;$("aiModel").value=c.model;
- $("aiMsg").textContent="已保存接入配置"}else aiPresetChange()}catch(e){aiPresetChange()}}
-function saveAi(){const c={preset:$("aiPreset").value,url:$("aiUrl").value.trim(),key:$("aiKey").value.trim(),model:$("aiModel").value.trim()};
- if(!c.url||!c.key||!c.model){$("aiMsg").textContent="接口地址、Key、模型名都要填。";return}
- localStorage.setItem("learnDemoAi",JSON.stringify(c));$("aiMsg").textContent="✓ 已保存，Key 只存在本机浏览器。"}
-function clearAi(){localStorage.removeItem("learnDemoAi");$("aiKey").value="";$("aiMsg").textContent="已清除。"}
-function toggleKey(){const k=$("aiKey");k.type=k.type==="password"?"text":"password"}
-function quickAsk(t){$("aiInput").value=t;sendAi()}
-async function sendAi(){const txt=$("aiInput").value.trim();if(!txt)return;
- const chat=$("aiChat");chat.innerHTML+=`<p><b>我：</b>${esc(txt)}</p>`;$("aiInput").value="";
- let c=null;try{c=JSON.parse(localStorage.getItem("learnDemoAi")||"null")}catch(e){}
- if(!c||!c.key){chat.innerHTML+=`<p><b>AI 老师：</b>先在上面选预设、填你的 API Key 并保存，我就能陪你学啦。Key 只存在本机。</p>`;return}
- chat.innerHTML+=`<p class="muted" id="aiWait">AI 老师思考中…</p>`;
- try{const r=await fetch(c.url.replace(/\/$/,"")+"/chat/completions",{method:"POST",
-  headers:{"Content-Type":"application/json","Authorization":"Bearer "+c.key},
-  body:JSON.stringify({model:c.model,messages:[{role:"system",content:"你是一位耐心的小学到高中辅导老师，用简单的话讲解，多举例子。"},
-  {role:"user",content:txt}]})});
-  const data=await r.json();const reply=data.choices&&data.choices[0]&&data.choices[0].message.content;
-  $("aiWait").outerHTML=`<p><b>AI 老师：</b>${esc(reply||"接口没有返回内容，检查一下模型名和 Key。")}</p>`;
- }catch(e){$("aiWait").outerHTML=`<p><b>AI 老师：</b>连接失败，检查接口地址、Key 和网络后再试。</p>`}
- chat.scrollTop=chat.scrollHeight}
-const PETS=["🐱","🐶","🐰","🦊"];let petIdx=0;
-const PET_WORDS=["陪你一起学，加油！","先做摸底，看看哪里弱～","错题重做一遍，记得更牢！","学 25 分钟，记得休息眼睛哦","你今天答题了吗？"];
-function petClick(){$("petBubble").textContent=PET_WORDS[Math.floor(Math.random()*PET_WORDS.length)]}
-function swapPet(){petIdx=(petIdx+1)%PETS.length;$("petFace").textContent=PETS[petIdx];petClick()}
-/* 拖动悬浮元素 */
-function makeDrag(el){let sx,sy,ox,oy,drag=false;
- el.addEventListener("pointerdown",e=>{drag=true;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;
-  el.style.left=ox+"px";el.style.top=oy+"px";el.style.right="auto";el.style.bottom="auto"});
- window.addEventListener("pointermove",e=>{if(!drag)return;
-  el.style.left=Math.max(0,ox+e.clientX-sx)+"px";el.style.top=Math.max(0,oy+e.clientY-sy)+"px"});
- window.addEventListener("pointerup",()=>drag=false)}
-/* 初始化 */
-load();renderLab();homeStats();renderWalls();
-if(S.user)$("loginBtn").textContent="👤 "+S.user;
-makeDrag($("aiFab"));makeDrag($("pet"));
+/* ================= 3/4. 作文批改 ================= */
+function essayView(m,cfg){
+ return vhead(m)+
+ '<section class="card"><h3>'+cfg.title+'</h3><p class="sub">'+cfg.sub+"</p>"+
+ '<div class="essay'+(cfg.en?" en":"")+'" id="'+cfg.id+'Essay">'+cfg.plain+"</div>"+
+ '<div class="btnrow" style="margin-top:14px"><button class="btn" id="'+cfg.id+'Btn">AI 批改这篇作文</button><span style="font-size:12.5px;color:var(--mut)">演示样本 · 批改后点红色标注看说明</span></div>'+
+ '<div id="'+cfg.id+'Result" class="hidden"></div></section>';
+}
+var CN_CFG={id:"cn",title:"学生作文样本 · 《我的同桌》",sub:"七年级记叙文，约 220 字。老师拍照上传全班作文，系统逐篇标注，老师复核后发布。",
+ plain:"我的同桌叫小宇，他是一个乐于助人的人。每天早上，他都会迫不急待地跑进教室，帮老师擦黑板。通过这次运动会，使我看到了他的另一面：跑接力赛时他摔倒了，膝盖磕破了皮，但他还是坚持跑完了全程。同学们都为他鼓掌，我心里也暗暗的佩服他。他的字写的很工整，作业本总是干干净净。放学后，我们经常一起去图书馆，他看书看的特别认真，连我叫他都听不见。我想，这就是值得我学习的好同桌。",
+ marked:'我的同桌叫小宇，他是一个<span class="err good" data-n="0">乐于助人</span>的人。每天早上，他都会<span class="err" data-n="1">迫不急待</span>地跑进教室，帮老师擦黑板。<span class="err" data-n="2">通过这次运动会，使我看到了他的另一面</span>：跑接力赛时他摔倒了，膝盖磕破了皮，但他还是<span class="err good" data-n="3">坚持跑完了全程</span>。同学们都为他鼓掌，我心里也<span class="err" data-n="4">暗暗的</span>佩服他。他的字<span class="err" data-n="5">写的</span>很工整，作业本总是干干净净。放学后，我们经常一起去图书馆，他看书<span class="err" data-n="6">看的</span>特别认真，连我叫他都听不见。我想，这就是值得我学习的好同桌。',
+ notes:[
+  ["好词","「乐于助人」用词准确，开头点明人物特点。"],
+  ["错别字","「迫不急待」应为「迫不及待」。这类成语错别字已自动记入个人字词本。"],
+  ["病句","「通过……使……」滥用介词，主语缺失。改为「这次运动会，让我看到了他的另一面」。"],
+  ["细节加分","摔倒后坚持跑完，细节具体，是全文最打动人的一处。"],
+  ["的 / 地","「暗暗的佩服」应为「暗暗地佩服」，修饰动词用「地」。"],
+  ["的 / 得","「字写的工整」应为「字写得工整」，补语前用「得」。"],
+  ["的 / 得","「看的特别认真」应为「看得特别认真」。「的、地、得」本篇错 3 处，是当前最需专项练的点。"]
+ ],
+ score:"32",full:"40",dims:[["内容",82],["语言",68],["结构",78],["书写",85]],
+ comment:"人物特点抓得准，运动会细节真实感人；主要扣分在「的、地、得」混用和一处病句，改掉这两类问题就能上一个档。",
+ upgrade:"升格建议：结尾不要只说「值得学习」，补一个自己受他影响的具体小事（如「从那以后，我也开始提前到教室擦黑板」），首尾呼应，立意立刻立起来。"};
+var EN_CFG={id:"en",en:true,title:"Student essay · My Favourite Subject",sub:"七年级英语短文，约 80 词。系统逐处标注语法错误并给出修改，老师确认后发布给学生和家长。",
+ plain:"My favourite subject is math. Yesterday I go to a math competition with my classmates. Our teacher is very kind and she help us a lot. I have many friend in the math club. We often discuss problems together because it is very interest. Math make me think carefully. I want to be a engineer in the future, so I will study harder.",
+ marked:'My favourite subject is math. Yesterday I <span class="err" data-n="0">go</span> to a math competition with my classmates. Our teacher is very kind and she <span class="err" data-n="1">help</span> us a lot. I have many <span class="err" data-n="2">friend</span> in the math club. We often discuss problems together because it is very <span class="err" data-n="3">interest</span>. Math <span class="err" data-n="4">make</span> me think carefully. I want to be <span class="err" data-n="5">a engineer</span> in the future, so I will study harder.',
+ notes:[
+  ["时态","Yesterday 是过去时间标记，go 应改为 went。一般过去时是本篇第一弱项。"],
+  ["主谓一致","主语 she 是第三人称单数，help 应改为 helps。"],
+  ["名词复数","many 后接可数名词复数，friend 应改为 friends。"],
+  ["词性","very 后接形容词，interest（名词/动词）应改为 interesting。"],
+  ["主谓一致","Math 视为单数，make 应改为 makes。"],
+  ["冠词","engineer 以元音音素开头，a 应改为 an。"]
+ ],
+ score:"11",full:"15",dims:[["内容完整度",80],["语法准确",55],["词汇运用",70],["篇章结构",75]],
+ comment:"内容完整、逻辑清楚；6 处语法错误集中在时态和主谓一致——正是七年级最容易系统补上的两类。",
+ upgrade:"修改建议：先专项练「时间标记→时态」和「三单 -s」两条规则，下周同题重写一篇，系统自动对比两次错误数，进步看得见。"};
+function initEssay(cfg){
+ $("#"+cfg.id+"Btn").onclick=function(){
+   var btn=this;btn.disabled=true;btn.textContent="批改中…";
+   setTimeout(function(){
+     btn.disabled=false;btn.textContent="重新批改";
+     $("#"+cfg.id+"Essay").innerHTML=cfg.marked+
+       cfg.notes.map(function(n,i){return '<div class="note" id="'+cfg.id+"Note"+i+'"><b>'+n[0]+"：</b>"+n[1]+"</div>"}).join("");
+     $$("#"+cfg.id+"Essay .err").forEach(function(el){
+       el.onclick=function(){
+         $$("#"+cfg.id+"Essay .note").forEach(function(x){x.classList.remove("show")});
+         var note=$("#"+cfg.id+"Note"+el.getAttribute("data-n"));
+         note.classList.add("show");note.scrollIntoView({behavior:"smooth",block:"center"});
+       };
+     });
+     var r=$("#"+cfg.id+"Result");r.classList.remove("hidden");
+     r.innerHTML='<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px"><div class="score-big">'+cfg.score+'<small> / '+cfg.full+' 分</small></div>'+
+       '<div style="font-size:13.5px;color:var(--mut);line-height:1.7">共标注 '+cfg.notes.length+' 处，点文中标注逐条看说明<br>老师复核确认后发布，家长同步可见</div></div>'+
+       '<div style="margin-top:10px">'+barsHTML(cfg.dims)+"</div>"+
+       '<p class="sub" style="margin-top:12px"><b style="color:var(--ink)">评语：</b>'+cfg.comment+"</p>"+
+       '<p class="sub" style="margin:0"><b style="color:var(--ink)">'+cfg.upgrade.split("：")[0]+"：</b>"+cfg.upgrade.split("：").slice(1).join("：")+"</p>";
+     animateBars(r);
+     r.scrollIntoView({behavior:"smooth",block:"center"});
+     toast("批改完成，共标注 "+cfg.notes.length+" 处");
+   },1100);
+ };
+}
+
+/* ================= 5. 错题本 ================= */
+var WRONG_BOOK=[
+ {k:"有理数",q:"计算：-3² + (-2)³",mine:"9-8=1",std:"-17",err:"概念不懂",from:"周三针对性作业"},
+ {k:"有理数",q:"数轴上与原点距离为 2 的点表示的数是 ___",mine:"-2",std:"2 或 -2",err:"审题错误",from:"周三针对性作业"},
+ {k:"一元一次方程",q:"解方程：3x-7=8",mine:"x=3",std:"x=5",err:"计算粗心",from:"周三针对性作业"},
+ {k:"一元一次方程",q:"解方程：2x-5=7",mine:"x=1",std:"x=6",err:"概念不懂",from:"期中试卷分析"},
+ {k:"几何初步",q:"∠A=35°，求它的余角",mine:"145°",std:"55°",err:"概念不懂",from:"上周作业"},
+ {k:"整式加减",q:"化简：3x²-2x+5-2x²+4x",mine:"x²+2x+5 写成 5x²+2x+5",std:"x²+2x+5",err:"计算粗心",from:"上周作业"}
+];
+var VARIANTS={
+ "有理数":[["计算：-2² + (-3)²","-4+9=5"],["数轴上与原点距离为 5 的点表示的数是 ___","5 或 -5"],["计算：(-1)³ - 2²","-1-4=-5"]],
+ "一元一次方程":[["解方程：4x+3=19","x=4"],["解方程：5x-9=16","x=5"],["一本书打九折后 27 元，原价多少？","30 元"]],
+ "几何初步":[["∠B=48°，求它的余角","42°"],["∠C=120°，求它的补角","60°"]],
+ "整式加减":[["化简：4a²-3a+2-3a²+5a","a²+2a+2"],["化简：2(3x-1)-4x","2x-2"]]
+};
+function viewBook(m){
+ return vhead(m)+
+ '<section class="card"><h3>小明的错题本 · 按知识点归档</h3><p class="sub">作业和试卷里错的题自动进来，不用老师手工抄、不用学生自己整理。点知识点筛选：</p>'+
+ '<div class="chips" id="bookChips"></div><div id="bookList" style="margin-top:8px"></div></section>'+
+ '<section class="card"><h3>举一反三再练</h3><p class="sub">按当前筛选的知识点生成同类变式题，打印成纸质讲义发下去，做完拍照回来又是一轮闭环。</p>'+
+ '<div class="btnrow"><button class="btn" id="genVariant">生成再练题</button><button class="btn ghost" id="printHandout">生成打印讲义</button></div>'+
+ '<div id="variantBox" style="margin-top:14px"></div></section>';
+}
+function initBook(){
+ var cur="全部",ks=["全部","有理数","整式加减","一元一次方程","几何初步"];
+ function renderChips(){
+   $("#bookChips").innerHTML=ks.map(function(k){
+     var n=k==="全部"?WRONG_BOOK.length:WRONG_BOOK.filter(function(w){return w.k===k}).length;
+     return '<button class="chip'+(k===cur?" on":"")+'" data-k="'+k+'">'+k+" · "+n+"</button>"}).join("");
+   $$("#bookChips .chip").forEach(function(c){c.onclick=function(){cur=c.getAttribute("data-k");renderChips();renderList()}});
+ }
+ function renderList(){
+   var rows=WRONG_BOOK.filter(function(w){return cur==="全部"||w.k===cur});
+   $("#bookList").innerHTML=rows.length?rows.map(function(w,i){
+     return '<div class="rowitem"><span class="n">'+(i+1)+'</span><div>'+w.q+' <span class="ktag">'+w.k+'</span> <span class="etag">'+w.err+"</span>"+
+       "<small>我的答案："+esc(w.mine)+"　正确答案："+esc(w.std)+"　来源："+w.from+"</small></div></div>"}).join("")
+     :'<p class="sub">该知识点暂无错题。</p>';
+ }
+ renderChips();renderList();
+ function variantHTML(asPaper){
+   var keys=cur==="全部"?Object.keys(VARIANTS):[cur];
+   var items=[];
+   keys.forEach(function(k){(VARIANTS[k]||[]).forEach(function(v){items.push([k,v])})});
+   if(asPaper){
+     return '<div class="paper"><div class="phead"><div class="grow"><h4>错题再练讲义 · 小明</h4><div class="meta"><span>姓名：______</span><span>知识点：'+keys.join(" / ")+'</span><span>共 '+items.length+' 题</span></div></div><div class="qr">'+qrSVG(31)+'</div></div>'+
+       items.map(function(it,i){return '<p class="qtext"><b>'+(i+1)+'.</b> ['+it[0]+"] "+it[1][0]+'</p><div class="ansbox"><span class="lbl">在此框内作答</span></div>'}).join("")+
+       '<p style="font-size:11.5px;color:#9a937a;margin:4px 0 0">演示讲义 · 做完拍照上传，系统自动批改并更新掌握度。</p></div>';
+   }
+   return items.map(function(it,i){
+     return '<div class="rowitem"><span class="n">'+(i+1)+'</span><div>'+it[1][0]+' <span class="ktag">'+it[0]+"</span>"+
+       '<small class="ans hidden">参考答案：'+it[1][1]+'</small></div>'+
+       '<button class="btn sm ghost showAns" style="margin-left:auto;flex:none">看答案</button></div>'}).join("");
+ }
+ $("#genVariant").onclick=function(){
+   $("#variantBox").innerHTML=variantHTML(false);
+   $$("#variantBox .showAns").forEach(function(b){b.onclick=function(){
+     var a=b.parentElement.querySelector(".ans");a.classList.toggle("hidden");
+     b.textContent=a.classList.contains("hidden")?"看答案":"收起";}});
+   toast("已按错题生成同类再练题");
+ };
+ $("#printHandout").onclick=function(){
+   $("#variantBox").innerHTML=variantHTML(true)+
+     '<div class="btnrow" style="margin-top:12px"><button class="btn sm" id="doPrint">打印讲义</button><span style="font-size:12.5px;color:var(--mut)">演示版生成打印版式，正式版连接机构打印机</span></div>';
+   $("#doPrint").onclick=function(){toast("演示：讲义版式已生成")};
+   $("#variantBox").scrollIntoView({behavior:"smooth",block:"center"});
+ };
+}
+
+/* ================= 6. 学习力测评 ================= */
+var QUIZ=[
+ {d:0,q:"遇到没见过的新题型，孩子通常会？",o:[["先自己试着拆解，实在不行再问",3],["看一眼不会就跳过，等老师讲",1],["随便写个答案应付",0]]},
+ {d:0,q:"记公式和概念时，孩子更像哪种？",o:[["能说清为什么，举一反三",3],["背下来能套用，变式就卡",2],["背了就忘，靠考前突击",0]]},
+ {d:1,q:"写作业的启动状态？",o:[["到点自己开始，不用催",3],["催两遍能开始，中间走神",2],["拖到最后，边写边玩",0]]},
+ {d:1,q:"考试没考好之后，孩子会？",o:[["主动看错题，想弄明白",3],["难过一阵，下次照旧",1],["无所谓，或只怪题太难",0]]},
+ {d:2,q:"作业的完成质量？",o:[["步骤完整，做完会检查",3],["答案对得多，过程潦草",2],["漏题、跳步、常算错收尾",0]]},
+ {d:2,q:"订正错题的习惯？",o:[["订正并归类，隔周重做",3],["抄上正确答案就算完",1],["基本不订正",0]]}
+];
+function viewRadar(m){
+ return vhead(m)+
+ '<section class="card"><h3>学习力测评 · 家长 / 老师 2 分钟填完</h3>'+
+ '<p class="sub">从潜力（学得会）、动力（愿意学）、效力（学得对方法）三个维度看孩子卡在哪。逐题点选，答完生成画像。</p>'+
+ '<div id="quizBox"></div>'+
+ '<div class="btnrow" style="margin-top:16px"><button class="btn" id="quizBtn">生成学习力画像</button><span id="quizHint" style="font-size:13px;color:var(--mut)"></span></div>'+
+ '<div id="radarResult" class="hidden" style="margin-top:16px"></div></section>';
+}
+function radarSVG(vals){
+ var cx=130,cy=118,R=88,labels=["潜力","动力","效力"];
+ function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/3;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+ var grid=[0.33,0.66,1].map(function(f){
+   return '<polygon points="'+[0,1,2].map(function(i){return pt(i,R*f).join(",")}).join(" ")+'" fill="none" stroke="var(--line)" stroke-width="1.5"/>';
+ }).join("");
+ var axes=[0,1,2].map(function(i){var p=pt(i,R);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="var(--line)" stroke-width="1.5"/>'}).join("");
+ var poly='<polygon points="'+vals.map(function(v,i){return pt(i,R*v/100).join(",")}).join(" ")+'" fill="rgba(79,70,229,.22)" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round"/>';
+ var dots=vals.map(function(v,i){var p=pt(i,R*v/100);return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="#4f46e5"/>'}).join("");
+ var texts=labels.map(function(l,i){var p=pt(i,R+24);return '<text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">'+l+" "+vals[i]+"</text>"}).join("");
+ return '<svg viewBox="0 0 260 244" width="280" height="263" role="img" aria-label="学习力雷达图：潜力'+vals[0]+"，动力"+vals[1]+"，效力"+vals[2]+'">'+grid+axes+poly+dots+texts+"</svg>";
+}
+function initRadar(){
+ var ans=QUIZ.map(function(){return null});
+ $("#quizBox").innerHTML=QUIZ.map(function(q,i){
+   return '<p class="quiz-q">'+(i+1)+". "+q.q+'</p><div class="opts2" data-q="'+i+'">'+
+     q.o.map(function(o,j){return '<button class="opt" data-j="'+j+'">'+o[0]+"</button>"}).join("")+"</div>";
+ }).join("");
+ $$("#quizBox .opts2").forEach(function(box){
+   var qi=+box.getAttribute("data-q");
+   $$(".opt",box).forEach(function(btn){
+     btn.onclick=function(){
+       ans[qi]=QUIZ[qi].o[+btn.getAttribute("data-j")][1];
+       $$(".opt",box).forEach(function(b){b.classList.remove("on")});
+       btn.classList.add("on");
+       var done=ans.filter(function(a){return a!==null}).length;
+       $("#quizHint").textContent="已答 "+done+" / "+QUIZ.length+" 题";
+     };
+   });
+ });
+ $("#quizBtn").onclick=function(){
+   if(ans.some(function(a){return a===null})){toast("还有题目没选，答完再生成画像");return}
+   var sums=[0,0,0],counts=[0,0,0];
+   QUIZ.forEach(function(q,i){sums[q.d]+=ans[i];counts[q.d]++});
+   var vals=sums.map(function(s,i){return Math.round(s/(counts[i]*3)*100)});
+   var names=["潜力","动力","效力"];
+   var advice=[
+     "潜力偏弱多半是基础漏洞拖累：先用试卷分析定位薄弱知识点，补齐再谈拔高。",
+     "动力是当前短板：把目标拆到每周可见的小进步，周报让家长和孩子都看到正反馈。",
+     "效力待提升：重点抓订正与检查习惯，错题本隔周重做，过程分单独表扬。"
+   ];
+   var weakest=vals.indexOf(Math.min.apply(null,vals));
+   var r=$("#radarResult");r.classList.remove("hidden");
+   r.innerHTML='<div class="radarwrap">'+radarSVG(vals)+'</div>'+
+     '<div class="legend"><span>潜力 <b>'+vals[0]+"</b></span><span>动力 <b>"+vals[1]+"</b></span><span>效力 <b>"+vals[2]+"</b></span></div>"+
+     '<p class="sub" style="margin-top:14px"><b style="color:var(--ink)">成长建议：</b>当前最需要补的是「'+names[weakest]+"」。"+advice[weakest]+
+     "测评结果会同步进学生画像，老师跟进时有据可依；每学期复测一次看变化。</p>"+
+     '<div class="btnrow"><button class="btn ghost" data-go="chart">看学情分析怎么用这份画像</button></div>';
+   r.scrollIntoView({behavior:"smooth",block:"center"});
+   toast("学习力画像已生成");
+ };
+}
+
+/* ================= 7. 学情分析 ================= */
+var STUDENTS={
+ "小明":{cls:"周三晚托 A 班 · 七年级",bars:[["有理数",52],["整式加减",84],["一元一次方程",58],["几何初步",71]],
+   note:"方程流程对、收尾计算不稳；有理数符号规则是当前第一漏洞。",
+   week:{n:5,rate:"72%",up:"整式加减掌握度 68% → 84%，这个漏洞补上了",todo:"有理数符号规则下周专项练",comment:"小明这周订正很认真，方程题只差最后一步细心，下周我们盯收尾计算。"}},
+ "小红":{cls:"周三晚托 A 班 · 七年级",bars:[["有理数",88],["整式加减",76],["一元一次方程",81],["几何初步",64]],
+   note:"计算扎实，几何识图与角度关系偏弱，应用题审题偶有遗漏。",
+   week:{n:5,rate:"86%",up:"一元一次方程应用题连续 3 份全对",todo:"几何初步：余角补角专项",comment:"小红状态很稳，下周开始补几何，家长在家不用额外加题。"}},
+ "小刚":{cls:"周五晚托 B 班 · 六年级",bars:[["有理数",45],["整式加减",58],["一元一次方程",40],["几何初步",66]],
+   note:"基础漏洞较多且作业完成率低，先抓习惯再补知识点。",
+   week:{n:3,rate:"54%",up:"作业完成率从 60% 提到 80%",todo:"有理数运算每日 5 题小练",comment:"小刚这周能按时交作业了，这是大进步；知识点我们慢慢补，不贪多。"}}
+};
+function viewChart(m){
+ return vhead(m)+
+ '<section class="card"><h3>一人一画像</h3><p class="sub">切换学生，看每个孩子的掌握度与老师跟进要点：</p>'+
+ '<div class="chips" id="stuChips"></div><div id="stuBox" style="margin-top:14px"></div></section>'+
+ '<div class="two"><section class="card"><h3>班级薄弱点排行</h3><p class="sub">全班 30 人近两周作业汇总，老师下节课讲什么不用猜：</p><div id="clsBars"></div>'+
+ '<p class="sub" style="margin:10px 0 0">建议：下节晚托先用 15 分钟讲方程移项变号，再发针对性作业验证。</p></section>'+
+ '<section class="card"><h3>家长周报推送</h3><p class="sub">每周自动生成，老师加一句话点评即可推送到家长微信：</p><div id="phoneBox"></div>'+
+ '<div class="btnrow" style="margin-top:14px;justify-content:center"><button class="btn" id="pushBtn">推送本周周报</button></div></section></div>';
+}
+function phoneHTML(name,s){
+ return '<div class="phone"><div class="notch"></div>'+
+ '<div class="wx-head"><div class="logo" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="19" height="19" fill="#fff"><path d="M12 1c.9 6.2 2.6 8.9 11 11-8.4 2.1-10.1 4.8-11 11-.9-6.2-2.6-8.9-11-11C9.4 9.9 11.1 7.2 12 1z"/></svg></div>'+
+ '<div><b>'+name+"的学情周报</b><span>"+s.cls+"</span></div></div>"+
+ '<div class="statgrid" style="grid-template-columns:1fr 1fr"><div class="stat"><b>'+s.week.n+' 份</b><span>本周完成作业</span></div>'+
+ '<div class="stat"><b>'+s.week.rate+'</b><span>本周正确率</span></div></div>'+
+ '<div class="rowitem"><span class="n">✓</span><div><b>补上的漏洞</b><small>'+s.week.up+"</small></div></div>"+
+ '<div class="rowitem"><span class="n">→</span><div><b>下周重点</b><small>'+s.week.todo+"</small></div></div>"+
+ '<div class="rowitem"><span class="n">师</span><div><b>老师点评</b><small>'+s.week.comment+"</small></div></div>"+
+ '<p style="font-size:11.5px;color:var(--mut);text-align:center;margin:12px 0 2px">演示周报 · 数据虚构</p></div>';
+}
+function initChart(){
+ var cur="小明";
+ function render(){
+   $("#stuChips").innerHTML=Object.keys(STUDENTS).map(function(n){
+     return '<button class="chip'+(n===cur?" on":"")+'" data-n="'+n+'">'+n+"</button>"}).join("");
+   $$("#stuChips .chip").forEach(function(c){c.onclick=function(){cur=c.getAttribute("data-n");render()}});
+   var s=STUDENTS[cur];
+   $("#stuBox").innerHTML='<p class="sub" style="margin-bottom:8px"><b style="color:var(--ink);font-size:15px">'+cur+"</b> · "+s.cls+"</p>"+
+     barsHTML(s.bars)+'<p class="sub" style="margin:10px 0 0"><b style="color:var(--ink)">跟进要点：</b>'+s.note+"</p>";
+   $("#phoneBox").innerHTML=phoneHTML(cur,s);
+   animateBars($("#stuBox"));
+ }
+ render();
+ $("#clsBars").innerHTML=barsHTML([["一元一次方程 · 移项",46],["有理数 · 符号规则",54],["几何初步 · 余补角",63],["整式加减",79]]);
+ animateBars($("#clsBars"));
+ $("#pushBtn").onclick=function(){
+   var b=this;b.disabled=true;b.textContent="推送中…";
+   setTimeout(function(){b.textContent="已推送给"+cur+"家长 ✓";toast("周报已推送（演示），家长微信同步收到");
+     setTimeout(function(){b.disabled=false;b.textContent="推送本周周报"},2400)},900);
+ };
+}
+
+
+/* ================= 0. 课前招生 ================= */
+var DIAG_QS=[
+ {q:"计算 -3² 的结果是？",k:"有理数符号规则",o:["9","-9","6"],a:1},
+ {q:"解方程 2x-5=7，x = ?",k:"一元一次方程",o:["1","6","-1"],a:1},
+ {q:"数轴上与原点距离为 3 的点表示的数是？",k:"数轴与绝对值",o:["-3","3","3 或 -3"],a:2}
+];
+var LEAD_ST=["已扫码","已看报告","已约试听","已报名"];
+var leads=[
+ {name:"小宇妈妈",info:"七年级 · 扫码诊断 · 漏洞：方程移项",st:1},
+ {name:"朵朵爸爸",info:"六年级 · 扫码诊断 · 漏洞：有理数符号",st:2},
+ {name:"子涵妈妈",info:"七年级 · 扫码诊断 · 漏洞：绝对值漏解",st:0},
+ {name:"一诺妈妈",info:"八年级 · 扫码诊断 · 已约周六试听",st:2},
+ {name:"浩然爸爸",info:"七年级 · 试听后报名晚托 A 班",st:3}
+];
+var funnel={scan:186,trial:74,enroll:31};
+function viewRecruit(m){
+ return vhead(m)+
+ '<div class="stepdots"><b>① 家长扫码诊断</b> → ② 漏洞报告分享 → ③ 试听跟进名单 → ④ 招生漏斗</div>'+
+ '<div class="two"><section class="card"><h3>① 家长扫码 · 免费诊断入口</h3><p class="sub">海报 / 前台 / 家长群里放这个码，家长扫码答 3 道题，2 分钟出漏洞报告——不用先报班，先给证据。</p>'+
+ '<div class="qrbig">'+qrSVG(41)+'</div><p style="text-align:center;font-size:13px;color:var(--mut);margin:10px 0 0">扫码免费测 · 七年级数学漏洞诊断<br>（演示二维码占位）</p>'+
+ '<label style="display:block;font-size:13.5px;font-weight:700;margin:16px 0 7px" for="diagName">孩子姓名（演示）</label>'+
+ '<input class="txtin" id="diagName" value="小宇" maxlength="8"></section>'+
+ '<section class="card"><h3>诊断题 · 答 3 道出报告</h3><p class="sub">正式版按年级出 10–15 题；演示用 3 道最能暴露漏洞的题，点选作答：</p><div id="diagBox"></div>'+
+ '<div class="btnrow" style="margin-top:15px"><button class="btn" id="diagBtn">生成漏洞诊断报告</button><span id="diagHint" style="font-size:13px;color:var(--mut)"></span></div>'+
+ '<div id="diagResult" style="margin-top:15px"></div></section></div>'+
+ '<section class="card" style="margin-top:13px"><h3>③ 试听跟进名单</h3><p class="sub">扫码家长自动进名单，不用老师手工记微信。点「推进」模拟跟进状态流转，漏斗数据同步变化：</p><div id="leadList"></div></section>'+
+ '<div class="two"><section class="card"><h3>④ 招生漏斗（本月 · 演示数据）</h3><p class="sub">哪一环漏人，一眼看清：</p><div id="funnelBox"></div></section>'+
+ '<section class="card"><h3>邀约话术卡 · 一键复制</h3><p class="sub">报告出来后，老师照着发微信就行：</p>'+
+ '<div class="paper"><p class="qtext" id="inviteText" style="margin:0">您好，孩子刚做的免费诊断报告出来了：3 个漏洞里方程移项最明显，这正是七年级下学期最容易连环丢分的地方。我们周六有一节免费试听，专门讲这一块，课后给您一份针对性练习建议。您看周六上午还是下午方便？</p></div>'+
+ '<div class="btnrow" style="margin-top:12px"><button class="btn" id="copyInvite">复制话术</button><span style="font-size:12.5px;color:var(--mut)">正式版可按孩子漏洞自动替换话术</span></div></section></div>';
+}
+function renderFunnel(){
+ var f=funnel,rows=[["扫码诊断",f.scan],["约试听",f.trial],["已报名",f.enroll]];
+ $("#funnelBox").innerHTML=rows.map(function(r){
+  return '<div class="frow"><span>'+r[0]+'</span><div class="bar"><i data-w="'+Math.round(r[1]/f.scan*100)+'"></i></div><span class="val">'+r[1]+' 人</span></div>'}).join("")+
+  '<div class="statgrid" style="grid-template-columns:1fr 1fr"><div class="stat"><b>'+Math.round(f.trial/f.scan*100)+'%</b><span>扫码 → 试听转化</span></div>'+
+  '<div class="stat"><b>'+Math.round(f.enroll/f.trial*100)+'%</b><span>试听 → 报名转化</span></div></div>'+
+  '<p class="sub" style="margin:0">对比发传单：每一步都有数，试听没约上的家长还能按漏洞标签二次触达。</p>';
+ animateBars($("#funnelBox"));
+}
+function renderLeads(){
+ $("#leadList").innerHTML=leads.map(function(l,i){
+  return '<div class="lead"><div class="who"><b>'+esc(l.name)+'</b><small>'+esc(l.info)+'</small></div>'+
+   '<span class="st'+(l.st===3?" done":"")+'">'+LEAD_ST[l.st]+'</span>'+
+   (l.st<3?'<button class="btn sm ghost" data-lead="'+i+'">推进到「'+LEAD_ST[l.st+1]+'」</button>':'<span style="font-size:12.5px;color:var(--ok);font-weight:700">已转化 ✓</span>')+'</div>'}).join("");
+ $$("#leadList [data-lead]").forEach(function(b){b.onclick=function(){
+   var l=leads[+b.getAttribute("data-lead")];l.st++;
+   if(l.st===2)funnel.trial++; if(l.st===3)funnel.enroll++;
+   renderLeads();renderFunnel();toast(l.name+" 状态已更新为「"+LEAD_ST[l.st]+"」");
+ }});
+}
+function initRecruit(){
+ var ans=DIAG_QS.map(function(){return null});
+ $("#diagBox").innerHTML=DIAG_QS.map(function(q,i){
+  return '<p class="quiz-q">'+(i+1)+". "+q.q+'</p><div class="opts2" data-q="'+i+'">'+
+   q.o.map(function(o,j){return '<button class="opt" data-j="'+j+'">'+o+"</button>"}).join("")+"</div>"}).join("");
+ $$("#diagBox .opts2").forEach(function(box){
+  var qi=+box.getAttribute("data-q");
+  $$(".opt",box).forEach(function(btn){btn.onclick=function(){
+    ans[qi]=+btn.getAttribute("data-j");
+    $$(".opt",box).forEach(function(b){b.classList.remove("on")});btn.classList.add("on");
+    $("#diagHint").textContent="已答 "+ans.filter(function(a){return a!==null}).length+" / 3 题";
+  }});
+ });
+ renderLeads();renderFunnel();
+ $("#diagBtn").onclick=function(){
+  if(ans.some(function(a){return a===null})){toast("先答完 3 道题再生成报告");return}
+  var name=($("#diagName").value||"孩子").trim()||"孩子";
+  var rows=DIAG_QS.map(function(q,i){return [q.k,ans[i]===q.a?86:38]});
+  var weak=DIAG_QS.filter(function(q,i){return ans[i]!==q.a}).map(function(q){return q.k});
+  var score=ans.filter(function(a,i){return a===DIAG_QS[i].a}).length;
+  $("#diagResult").innerHTML='<div class="sharecard"><h4>'+esc(name)+'的数学漏洞诊断</h4>'+
+   '<p>答对 '+score+' / 3 题 · '+(weak.length?("核心漏洞："+weak.join("、")):"基础扎实，可直接测拔高题")+'</p>'+
+   '<div style="margin:12px 0 4px">'+barsHTML(rows)+'</div>'+
+   '<p>漏洞链：'+(weak.length?weak.join(" → ")+" → 后续方程应用题连环丢分":"暂无明显漏洞链")+'<br>建议：先约一节免费试听，针对漏洞讲一遍，再决定报不报。</p>'+
+   '<p style="margin-top:10px;font-size:12px;opacity:.8">AI伴学小程序 · 四角星芒工作室出品 · 演示报告，数据虚构</p></div>'+
+   '<div class="btnrow" style="margin-top:12px"><button class="btn sm" id="shareDiag">分享报告给家长</button><span style="font-size:12.5px;color:var(--mut)">家长看完报告，自动进下方跟进名单</span></div>';
+  animateBars($("#diagResult"));
+  var leadName=name+"家长";
+  if(!leads.some(function(l){return l.name===leadName})){
+    leads.unshift({name:leadName,info:"七年级 · 刚扫码诊断 · 漏洞："+(weak[0]||"暂无"),st:1});
+    funnel.scan++;renderLeads();renderFunnel();
+  }
+  $("#shareDiag").onclick=function(){toast("演示：报告分享图已生成，可发家长微信")};
+  $("#diagResult").scrollIntoView({behavior:"smooth",block:"center"});
+  toast("诊断报告已生成，家长已进跟进名单");
+ };
+ $("#copyInvite").onclick=function(){
+  var txt=$("#inviteText").textContent;
+  function done(){toast("话术已复制，去微信粘贴发送")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){toast("复制失败，请长按话术手动复制")})}
+  else toast("请长按话术手动复制");
+ };
+}
+
+/* ================= 8. 家长端续费 ================= */
+var RENEW_ST=["未提醒","已提醒","已沟通","已续费"];
+var renewals=[
+ {name:"小明",info:"剩 3 课时 · 掌握度 45% → 72%（+27）",act:"建议：发成长报告 + 约家长聊下学期计划",st:0},
+ {name:"小红",info:"剩 5 课时 · 掌握度 61% → 82%（+21）",act:"建议：周报里带一句续费提醒即可",st:1},
+ {name:"小刚",info:"剩 2 课时 · 掌握度 38% → 51%（+13）",act:"建议：先电话沟通习惯进步，再谈续费",st:2},
+ {name:"朵朵",info:"剩 4 课时 · 掌握度 55% → 79%（+24）",act:"建议：发成长报告，家长已口头答应",st:2}
+];
+var renewStat={due:42,done:34};
+var GROWTH={
+ "小明":{from:45,to:72,rows:[["有理数",32,52],["整式加减",51,84],["一元一次方程",40,58],["几何初步",57,71]]},
+ "小红":{from:61,to:82,rows:[["有理数",70,88],["整式加减",58,76],["一元一次方程",63,81],["几何初步",52,64]]},
+ "小刚":{from:38,to:51,rows:[["有理数",30,45],["整式加减",44,58],["一元一次方程",28,40],["几何初步",50,66]]}
+};
+function viewRenew(m){
+ return vhead(m)+
+ '<div class="stepdots"><b>① 家长周报</b> → ② 续费时机预警 → ③ 学期成长报告 → ④ 到期提醒跟进</div>'+
+ '<div class="two"><section class="card"><h3>① 家长手机周报</h3><p class="sub">续费不是到期那天才谈的——每周让家长看见进步，到期时只是顺水推舟。</p><div id="renewPhone"></div></section>'+
+ '<section class="card"><h3>续费率数据（本学期 · 演示）</h3><p class="sub">老板最关心的一个数，实时算：</p><div id="renewStatBox"></div>'+
+ '<h3 style="margin-top:18px">③ 学期成长报告卡</h3><p class="sub">入学诊断 vs 现在，生成分享图发给家长——续费谈判的证据页：</p>'+
+ '<div class="chips" id="growthChips"></div>'+
+ '<div class="btnrow" style="margin-top:12px"><button class="btn" id="genGrowth">生成成长报告</button></div>'+
+ '<div id="growthBox" style="margin-top:14px"></div></section></div>'+
+ '<section class="card" style="margin-top:13px"><h3>②④ 续费时机预警与跟进</h3><p class="sub">课时将到期 + 掌握度涨幅 + 建议动作排好序，老师照单跟进。点按钮模拟提醒推送与状态推进：</p>'+
+ '<div id="renewList"></div><div id="pushBox"></div></section>';
+}
+function renderRenewStat(){
+ var rate=Math.round(renewStat.done/renewStat.due*100);
+ $("#renewStatBox").innerHTML='<div class="statgrid"><div class="stat"><b>'+renewStat.due+' 人</b><span>本学期到期</span></div>'+
+ '<div class="stat"><b>'+renewStat.done+' 人</b><span>已续费</span></div><div class="stat"><b>'+rate+'%</b><span>续费率</span></div></div>'+
+ barsHTML([["续费率",rate]]);
+ animateBars($("#renewStatBox"));
+}
+function renderRenewals(){
+ $("#renewList").innerHTML=renewals.map(function(r,i){
+  return '<div class="lead"><div class="who"><b>'+r.name+'</b><small>'+r.info+'<br>'+r.act+'</small></div>'+
+   '<span class="st'+(r.st===3?" done":(r.st===0?" warnst":""))+'">'+RENEW_ST[r.st]+'</span>'+
+   (r.st===0?'<button class="btn sm" data-push="'+i+'">发送到期提醒</button>':"")+
+   (r.st>0&&r.st<3?'<button class="btn sm ghost" data-renew="'+i+'">推进到「'+RENEW_ST[r.st+1]+'」</button>':"")+
+   (r.st===3?'<span style="font-size:12.5px;color:var(--ok);font-weight:700">已续费 ✓</span>':"")+'</div>'}).join("");
+ $$("#renewList [data-push]").forEach(function(b){b.onclick=function(){
+   var r=renewals[+b.getAttribute("data-push")];r.st=1;renderRenewals();
+   $("#pushBox").innerHTML='<div class="pushmock"><b>微信服务通知 · 刚刚</b>'+r.name+'家长您好，'+r.name+'的课时还剩 3 节。本学期掌握度从 45% 提升到 72%，成长报告已生成，点开查看。下学期名额为您保留到本周五。</div>';
+   $("#pushBox").scrollIntoView({behavior:"smooth",block:"center"});
+   toast("到期提醒已推送给"+r.name+"家长（演示）");
+ }});
+ $$("#renewList [data-renew]").forEach(function(b){b.onclick=function(){
+   var r=renewals[+b.getAttribute("data-renew")];r.st++;
+   if(r.st===3){renewStat.done++;renderRenewStat()}
+   renderRenewals();toast(r.name+" 状态已更新为「"+RENEW_ST[r.st]+"」");
+ }});
+}
+function initRenew(){
+ var s=STUDENTS["小明"];
+ $("#renewPhone").innerHTML=phoneHTML("小明",s).replace(
+  '<p style="font-size:11.5px',
+  '<div class="rowitem"><span class="n">↑</span><div><b>掌握度变化</b><small>整式加减 68% → 84% · 整体 63% → 72%，连续 3 周上升</small></div></div>'+
+  '<p style="font-size:11.5px');
+ renderRenewStat();renderRenewals();
+ var cur="小明";
+ function renderChips(){
+  $("#growthChips").innerHTML=Object.keys(GROWTH).map(function(n){
+   return '<button class="chip'+(n===cur?" on":"")+'" data-n="'+n+'">'+n+"</button>"}).join("");
+  $$("#growthChips .chip").forEach(function(c){c.onclick=function(){cur=c.getAttribute("data-n");renderChips()}});
+ }
+ renderChips();
+ $("#genGrowth").onclick=function(){
+  var g=GROWTH[cur];
+  $("#growthBox").innerHTML='<div class="sharecard"><h4>'+cur+'的学期成长报告</h4>'+
+   '<p>整体掌握度 '+g.from+'% → '+g.to+'%（+'+(g.to-g.from)+'）· 入学诊断 vs 现在</p>'+
+   '<div style="margin:12px 0 4px">'+g.rows.map(function(r){
+     return '<div class="cmp2"><span>'+r[0]+'</span><div><div class="bar"><i data-w="'+r[1]+'" style="background:rgba(255,255,255,.45)"></i></div>'+
+      '<div class="bar" style="margin-top:3px"><i data-w="'+r[2]+'"></i></div></div><span style="text-align:right;font-weight:700">'+r[1]+'→'+r[2]+'</span></div>'}).join("")+'</div>'+
+   '<p>下学期重点：把涨得最慢的一项补齐，目标整体掌握度 85%。</p>'+
+   '<p style="margin-top:10px;font-size:12px;opacity:.8">AI伴学小程序 · 四角星芒工作室出品 · 演示报告，数据虚构</p></div>'+
+   '<div class="btnrow" style="margin-top:12px"><button class="btn sm" id="shareGrowth">分享给家长</button></div>';
+  animateBars($("#growthBox"));
+  $("#shareGrowth").onclick=function(){toast("演示：成长报告分享图已生成")};
+  $("#growthBox").scrollIntoView({behavior:"smooth",block:"center"});
+ };
+}
+
+/* ================= 9. 课消账本 ================= */
+var LEDGER=[
+ {name:"小明",cls:"周三晚托 A 班",bought:24,used:21,expire:"2027-01-20",price:100,gift:1,paid:2400},
+ {name:"小红",cls:"周三晚托 A 班",bought:24,used:19,expire:"2027-01-27",price:100,gift:0,paid:2400},
+ {name:"小刚",cls:"周五晚托 B 班",bought:24,used:22,expire:"2027-01-13",price:100,gift:2,paid:2400},
+ {name:"朵朵",cls:"周六数学 C 班",bought:20,used:16,expire:"2027-01-24",price:100,gift:0,paid:2000},
+ {name:"子涵",cls:"周三晚托 A 班",bought:24,used:6,expire:"2027-03-18",price:100,gift:0,paid:2400},
+ {name:"一诺",cls:"周六数学 C 班",bought:24,used:9,expire:"2027-03-04",price:100,gift:1,paid:2400}
+];
+function viewLedger(m){
+ return vhead(m)+
+ '<div class="stepdots"><b>① 看课时余额</b> → ② 点学生查明细 → ③ 退费自动试算 → ④ 月课消率与收费合规</div>'+
+ '<section class="card"><h3>学生课时表（本期 · 演示数据）</h3><p class="sub">家长问「还剩几节课」，不用翻本子、不用等财务。点任意学生，下方展开上课明细和退费试算。</p><div id="ledgerList"></div><div id="ledgerDetail"></div></section>'+
+ '<div class="two"><section class="card"><h3>本月课消率</h3><p class="sub">预收的钱要靠上课一节节「消」掉才算真正挣到。消得太慢，说明欠课在堆积，后面补课和退费都会挤到一起。</p>'+
+ '<div class="statgrid"><div class="stat"><b>312 节</b><span>本月应消课时</span></div><div class="stat"><b>238 节</b><span>已消课时</span></div><div class="stat"><b>76%</b><span>月课消率</span></div></div>'+
+ '<div class="gauge"><i id="consumeGauge" data-w="76"></i></div>'+
+ '<div id="consumeBars"></div>'+
+ '<p class="sub" style="margin:10px 0 0">周五晚托 B 班只有 64%：请假多、补课没排上。先把补课时段定下来，再谈给这个班招生。</p></section>'+
+ '<section class="card"><h3>收费合规自检</h3><p class="sub">预收费有明确红线，系统在录入时就把关，不等检查来了才补材料：</p>'+
+ '<div class="rowitem"><span class="n">✓</span><div><b>单次预收最高 ¥2,400</b><small>低于 ¥5,000 上限，每位学生都查得到对应课时包</small></div></div>'+
+ '<div class="rowitem"><span class="n">✓</span><div><b>收费周期最长 3 个月</b><small>课时包到期日自动生成，超期未消的课时单独标出</small></div></div>'+
+ '<div class="rowitem"><span class="n">✓</span><div><b>退费口径提前写明</b><small>剩余课时 × 单价，赠送课时如何处理在报名时就约定</small></div></div>'+
+ '<div class="btnrow" style="margin-top:12px"><button class="btn sm plain" id="overChargeBtn">模拟录入一笔超限收费</button></div>'+
+ '<div id="overChargeBox" style="margin-top:12px"></div></section></div>';
+}
+function initLedger(){
+ var cur=0;
+ function renderList(){
+  $("#ledgerList").innerHTML=LEDGER.map(function(s,i){
+   var left=s.bought-s.used;
+   return '<button class="ledger-row'+(i===cur?" on":"")+'" data-led="'+i+'"><span><b>'+s.name+'</b><small>'+s.cls+' · 到期 '+s.expire+'</small></span>'+
+    '<span class="ledger-nums"><span><b>'+s.bought+'</b>已购</span><span><b>'+s.used+'</b>已上</span><span><b style="color:'+(left<=3?"var(--bad)":"var(--pri)")+'">'+left+'</b>剩余</span></span>'+
+    (left<=3?'<span class="risk high">即将到期</span>':'<span class="risk low">正常</span>')+'</button>'}).join("");
+  $$("#ledgerList [data-led]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-led");renderList();renderDetail()}});
+ }
+ function renderDetail(){
+  var s=LEDGER[cur],left=s.bought-s.used;
+  var refund=Math.max(0,left-s.gift)*s.price;
+  var records=[["12月30日","晚托作业辅导","消课 1 节"],["12月27日","数学针对性练习","消课 1 节"],["12月23日","晚托作业辅导","消课 1 节"],["12月20日","请假（已约补课）","未消课"]];
+  $("#ledgerDetail").innerHTML='<div style="border:1.5px solid var(--pri2);border-radius:14px;padding:16px;margin-top:6px">'+
+   '<h3 style="margin:0 0 4px">'+s.name+' · 课时明细</h3><p class="sub">本期实付 ¥'+s.paid.toLocaleString()+'，单价 ¥'+s.price+'/节，赠送课时 '+s.gift+' 节。家长在小程序里看到的是同一份账。</p>'+
+   records.map(function(r){return '<div class="rowitem"><span class="n">课</span><div><b>'+r[0]+' · '+r[1]+'</b><small>'+r[2]+'</small></div></div>'}).join("")+
+   '<div class="btnrow" style="margin-top:13px"><button class="btn sm" id="refundBtn">模拟退费试算</button><span style="font-size:12.5px;color:var(--mut)">家长提出退费时，当场算清，不扯皮</span></div>'+
+   '<div id="refundBox" style="margin-top:12px"></div></div>';
+  $("#refundBtn").onclick=function(){
+   $("#refundBox").innerHTML='<div class="paper"><h4>退费试算单 · '+s.name+'</h4>'+
+    '<p class="qtext" style="margin-top:12px">剩余课时 '+left+' 节，扣除已约定不退的赠送课时 '+s.gift+' 节，可退 '+(left-s.gift)+' 节 × ¥'+s.price+' = <b style="font-size:19px">¥'+refund.toLocaleString()+'</b></p>'+
+    '<p style="font-size:12.5px;color:#7a7462;margin:6px 0 0">试算口径与报名协议一致，确认后生成退费单走财务审批（演示，不产生真实退款）。</p></div>'+
+    '<div class="btnrow" style="margin-top:12px"><button class="btn sm ghost" id="refundConfirm">确认生成退费单</button></div>';
+   $("#refundConfirm").onclick=function(){toast("演示：退费单已生成，金额 ¥"+refund.toLocaleString()+"，等待财务审批")};
+   $("#refundBox").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+ }
+ renderList();renderDetail();
+ $("#consumeBars").innerHTML=barsHTML([["周三晚托 A 班",82],["周五晚托 B 班",64],["周六数学 C 班",79]]);
+ animateBars($("#view-ledger"));
+ requestAnimationFrame(function(){var g=$("#consumeGauge");if(g)g.style.width="76%"});
+ $("#overChargeBtn").onclick=function(){
+  $("#overChargeBox").innerHTML='<div class="note show"><b>已拦截：</b>这笔录入为 ¥6,800 / 6 个月，同时超过金额与周期上限。系统建议拆成两期：本期先收 ¥2,400（24 节），剩余课时到期前再续，家长负担也更轻。</div>';
+  toast("超限收费已被系统拦截");
+ };
+}
+
+/* ================= 10. 流失预警 ================= */
+var CHURN_ST=["待跟进","已安排挽留","已沟通","观察中"];
+var churnList=[
+ {name:"小刚",cls:"周五晚托 B 班 · 六年级",level:"high",levelTxt:"高风险",st:0,
+  sigs:["连续请假 3 次","作业完成率 80% → 45%","家长周报 2 周未读"],
+  note:"上次和家长沟通是 12 天前，课时只剩 2 节——再不联系，基本就是默认退费。",
+  script:"小刚妈妈您好，这两周小刚请假比较多，作业完成率也掉下来了，我有点担心他跟不上。剩下的 2 节课我先帮他排一次一对一补之前落下的有理数，您看这周六上午方便吗？补完我们再一起看看要不要继续，不着急做决定。"},
+ {name:"浩然",cls:"周六数学 C 班 · 七年级",level:"mid",levelTxt:"中风险",st:0,
+  sigs:["正确率连续 3 周下滑","错题订正拖延"],
+  note:"孩子还在正常来，但状态在往下走，家长还没察觉，先和孩子聊再同步家长。",
+  script:"浩然妈妈，浩然最近方程题连续几周正确率在往下走，我看了错题，主要是移项这一步没吃透。这周我给他加了 3 道针对性练习，周报里能看到变化。您在家不用额外加题，盯他把订正做完就行。"},
+ {name:"朵朵",cls:"周六数学 C 班 · 六年级",level:"mid",levelTxt:"中风险",st:1,
+  sigs:["本月请假 2 次","家长消息未回复"],
+  note:"已安排老师周四电话联系，先问清请假原因，是时间冲突还是孩子不愿意来。",
+  script:"朵朵爸爸您好，朵朵这个月请了两次假，我想确认下是时间上撞了其他安排，还是孩子最近状态不太想来？如果是时间问题，周日班还有位置可以调；如果是状态问题，我们先把作业量降下来观察两周。"},
+ {name:"子涵",cls:"周三晚托 A 班 · 七年级",level:"low",levelTxt:"低风险",st:3,
+  sigs:["新生第 3 周","完成率回升中"],
+  note:"刚报名适应期，完成率从 55% 回到 74%，保持每周一次简短反馈即可。",
+  script:"子涵妈妈，子涵这周作业完成率已经回到七成多了，适应得比预想快。方程移项是她目前最需要盯的一点，我们在晚托里已经加了专项练习，您放心。"}
+];
+function viewChurn(m){
+ return vhead(m)+
+ '<div class="stepdots"><b>① 系统扫信号</b> → ② 风险名单排序 → ③ 安排挽留跟进 → ④ 话术照着发</div>'+
+ '<section class="card"><h3>风险学生名单（演示数据）</h3><p class="sub">孩子要走之前通常有先兆：请假变密、作业开始糊弄、家长不再点开周报。系统把这些信号汇总排序，老师从最危险的开始处理。点「安排挽留」推进状态，下方同步生成沟通话术。</p>'+
+ '<div id="churnList"></div></section>'+
+ '<section class="card"><h3>挽留话术卡</h3><p class="sub">不说「再不续费就没名额了」，先解决问题、再谈去留：</p><div id="churnScript"></div></section>';
+}
+function initChurn(){
+ var cur=0;
+ function render(){
+  $("#churnList").innerHTML=churnList.map(function(s,i){
+   return '<div class="lead"><div class="who"><b>'+s.name+'</b> <span class="risk '+s.level+'">'+s.levelTxt+'</span><small>'+s.cls+'</small>'+
+    '<div style="margin-top:5px">'+s.sigs.map(function(g){return '<span class="sig'+(s.level==="high"?" bad":"")+'">'+g+'</span>'}).join("")+'</div>'+
+    '<small>'+s.note+'</small></div>'+
+    '<span class="st'+(s.st===3?" done":(s.st===0?" warnst":""))+'">'+CHURN_ST[s.st]+'</span>'+
+    (s.st<3?'<button class="btn sm'+(s.st===0?"":" ghost")+'" data-churn="'+i+'">'+(s.st===0?"安排挽留":"推进到「"+CHURN_ST[s.st+1]+"」")+'</button>':'<span style="font-size:12.5px;color:var(--ok);font-weight:700">持续观察中</span>')+
+    '<button class="btn sm plain" data-script="'+i+'">看话术</button></div>'}).join("");
+  $$("#churnList [data-churn]").forEach(function(b){b.onclick=function(){
+   var s=churnList[+b.getAttribute("data-churn")];s.st++;cur=+b.getAttribute("data-churn");render();
+   toast(s.name+" 已更新为「"+CHURN_ST[s.st]+"」");
+  }});
+  $$("#churnList [data-script]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-script");renderScript();
+   $("#churnScript").scrollIntoView({behavior:"smooth",block:"center"})}});
+  renderScript();
+ }
+ function renderScript(){
+  var s=churnList[cur];
+  $("#churnScript").innerHTML='<div class="paper"><h4 style="text-align:left">给'+s.name+'家长的话</h4>'+
+   '<p class="qtext" id="churnScriptText" style="margin-top:10px">'+s.script+'</p>'+
+   '<p style="font-size:12px;color:#7a7462;margin:8px 0 0">依据信号：'+s.sigs.join("、")+' · 正式版按孩子情况自动生成，老师改完再发</p></div>'+
+   '<div class="btnrow" style="margin-top:12px"><button class="btn sm" id="copyChurn">复制话术</button></div>';
+  $("#copyChurn").onclick=function(){
+   var txt=$("#churnScriptText").textContent;
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("话术已复制")},function(){toast("复制失败，请长按手动复制")})}
+   else toast("请长按话术手动复制");
+  };
+ }
+ render();
+}
+
+/* ================= 11. 老师交接档案 ================= */
+var HANDOVER_EXTRA={
+ "小明":{wrong:["有理数符号规则：-3² 误算成 9","方程移项未变号","绝对值漏写正数解"],
+  comm:[["12月28日","周报已读，妈妈回复：方程这块麻烦老师多盯"],["12月15日","电话沟通：家长希望下学期继续，关心续费时间"],["12月2日","家长会面谈：孩子在家写作业拖拉，约定晚托限时完成"]],
+  notes:["收尾计算容易出错，交卷前提醒他回代检查","妈妈对反馈很敏感，周报务必每周发","和同桌聊天较多，座位尽量靠前"]},
+ "小红":{wrong:["几何余角补角混淆","应用题审题漏条件"],
+  comm:[["12月26日","周报已读，爸爸点赞，无额外诉求"],["12月10日","微信沟通：询问能否加几何专项，已排入周六班"]],
+  notes:["计算习惯好，可以适当给拔高题","几何识图偏弱，讲题时多画图演示","家长续费意愿强，到期前一周提醒即可"]},
+ "小刚":{wrong:["有理数混合运算符号错误","方程最后一步除法算错","作业漏题、跳步"],
+  comm:[["12月19日","周报未读，已短信提醒"],["12月5日","电话沟通：家长工作忙，孩子由奶奶接送"]],
+  notes:["先抓按时交作业，知识点不贪多","奶奶接送，重要通知同时发妈妈微信","近期请假多，属于流失高风险，优先跟进"]}
+};
+function viewHandover(m){
+ return vhead(m)+
+ '<div class="stepdots"><b>① 选学生看档案</b> → ② 选接手老师 → ③ 一键生成交接单</div>'+
+ '<section class="card"><h3>学生完整档案（演示数据）</h3><p class="sub">学情、错题、家长沟通、注意事项都沉淀在机构系统里，不装在某位老师的脑子里或私人微信里。老师请假、离职、换班，接手的人打开档案就能上手。</p>'+
+ '<div class="chips" id="hoChips"></div><div id="hoBox" style="margin-top:14px"></div></section>'+
+ '<section class="card"><h3>模拟换老师交接</h3><p class="sub">原任课：王老师。选择接手老师，生成交接单：</p>'+
+ '<div class="chips" id="hoTeachers"></div>'+
+ '<div class="btnrow" style="margin-top:14px"><button class="btn" id="hoGen">一键生成交接单</button><span id="hoState" style="font-size:13px;color:var(--mut)"></span></div>'+
+ '<div id="hoSheet" style="margin-top:14px"></div></section>';
+}
+function initHandover(){
+ var cur="小明",teacher="李老师",teachers=["李老师","张老师","刘老师"];
+ function renderChips(){
+  $("#hoChips").innerHTML=Object.keys(STUDENTS).map(function(n){
+   return '<button class="chip'+(n===cur?" on":"")+'" data-n="'+n+'">'+n+"</button>"}).join("");
+  $$("#hoChips .chip").forEach(function(c){c.onclick=function(){cur=c.getAttribute("data-n");renderChips();renderBox();
+   $("#hoSheet").innerHTML="";$("#hoState").textContent=""}});
+  $("#hoTeachers").innerHTML=teachers.map(function(t){
+   return '<button class="chip'+(t===teacher?" on":"")+'" data-t="'+t+'">'+t+"</button>"}).join("");
+  $$("#hoTeachers .chip").forEach(function(c){c.onclick=function(){teacher=c.getAttribute("data-t");renderChips()}});
+ }
+ function renderBox(){
+  var s=STUDENTS[cur],x=HANDOVER_EXTRA[cur];
+  $("#hoBox").innerHTML='<p class="sub" style="margin-bottom:8px"><b style="color:var(--ink);font-size:15px">'+cur+"</b> · "+s.cls+" · 现任课 王老师</p>"+
+   barsHTML(s.bars)+
+   '<h3 style="margin-top:16px;font-size:15px">高频错题</h3>'+x.wrong.map(function(w,i){
+     return '<div class="rowitem"><span class="n">'+(i+1)+'</span><div>'+w+"</div></div>"}).join("")+
+   '<h3 style="margin-top:16px;font-size:15px">家长沟通记录</h3><div class="timeline">'+x.comm.map(function(c){
+     return '<div class="titem"><b>'+c[0]+"</b> · "+c[1]+"</div>"}).join("")+"</div>"+
+   '<h3 style="margin-top:16px;font-size:15px">注意事项</h3>'+x.notes.map(function(n,i){
+     return '<div class="rowitem"><span class="n">'+(i+1)+'</span><div>'+n+"</div></div>"}).join("");
+  animateBars($("#hoBox"));
+ }
+ renderChips();renderBox();
+ $("#hoGen").onclick=function(){
+  var s=STUDENTS[cur],x=HANDOVER_EXTRA[cur];
+  $("#hoSheet").innerHTML='<div class="paper"><div class="phead"><div class="grow"><h4>学生交接单 · '+cur+'</h4>'+
+   '<div class="meta"><span>原任课：王老师</span><span>接手：'+teacher+'</span><span>'+s.cls+'</span></div></div><div class="qr">'+qrSVG(53)+'</div></div>'+
+   '<p class="qtext"><b>学情一句话：</b>'+s.note+'</p>'+
+   '<p class="qtext"><b>先盯这三件事：</b>'+x.notes.join("；")+'。</p>'+
+   '<p class="qtext"><b>家长情况：</b>'+x.comm[0][1]+'（'+x.comm[0][0]+'）。</p>'+
+   '<p class="qtext"><b>交接清单：</b>档案权限已转移 · 错题本同步 · 周报接收人改为'+teacher+' · 家长群内介绍新老师</p>'+
+   '<p style="font-size:11.5px;color:#9a937a;margin:8px 0 0">演示交接单 · 数据虚构，正式版生成后双方在系统内确认签收</p></div>'+
+   '<div class="btnrow" style="margin-top:12px"><button class="btn sm" id="hoConfirm">'+teacher+'确认签收</button></div>';
+  $("#hoConfirm").onclick=function(){
+   $("#hoState").textContent="已交接："+cur+" → "+teacher+"，家长端已同步新老师信息";
+   toast("交接完成，"+teacher+"已签收"+cur+"的档案");
+  };
+  $("#hoSheet").scrollIntoView({behavior:"smooth",block:"center"});
+ };
+}
+
+/* ================= 12. 转介绍 ================= */
+var REF_POOL=[["晨晨妈妈","六年级 · 小明妈妈介绍"],["乐乐爸爸","七年级 · 小红爸爸介绍"],["安安妈妈","六年级 · 朵朵妈妈介绍"],["可可妈妈","七年级 · 小明妈妈介绍"]];
+var refCount=0;
+var refLeads=[{name:"朵朵妈妈",info:"六年级 · 小红妈妈介绍 · 已报名周六班",st:2}];
+var refRewards=[
+ {who:"小红妈妈",what:"介绍朵朵报名成功",reward:"赠送 2 节课时",state:"已发放"},
+ {who:"一诺妈妈",what:"介绍同学完成试听",reward:"赠送 1 节课时",state:"已发放"}
+];
+var REF_ST=["已扫码","已约试听","已报名"];
+function viewReferral(m){
+ return vhead(m)+
+ '<div class="stepdots"><b>① 老家长分享报告图</b> → ② 新家长扫介绍码 → ③ 线索进招生名单 → ④ 报名后奖励自动发放</div>'+
+ '<div class="two"><section class="card"><h3>① 分享图带机构品牌</h3><p class="sub">家长晒孩子进步时，顺带把机构名字和介绍码带出去——比发传单可信得多。</p>'+
+ '<div class="sharecard"><h4>小明的学期成长报告</h4><p>整体掌握度 45% → 72% · 方程和整式进步最明显</p>'+
+ '<div style="margin:12px 0 4px">'+barsHTML([["整式加减",84],["一元一次方程",58],["几何初步",71]])+'</div>'+
+ '<p>扫码免费测你家孩子的数学漏洞，报我名字有试听名额。</p>'+
+ '<p style="margin-top:10px;font-size:12px;opacity:.85">AI伴学小程序 · 四角星芒工作室出品 · 介绍码 XM2026 · 演示报告，数据虚构</p></div></section>'+
+ '<section class="card"><h3>② 专属介绍码</h3><p class="sub">每位老家长一个码，谁介绍来的、奖励发给谁，系统自动对上，不用老师记小本本。</p>'+
+ '<div class="codebox"><span class="code">XM2026</span><span style="font-size:13px;color:var(--mut)">小明妈妈专属<br>新家长报名后双方各得 2 节课时</span>'+
+ '<button class="btn sm" id="copyCode" style="margin-left:auto">复制介绍码</button></div>'+
+ '<div class="btnrow" style="margin-top:14px"><button class="btn" id="simRef">模拟新家长扫介绍码</button><span style="font-size:12.5px;color:var(--mut)">新线索会同步进课前招生名单</span></div>'+
+ '<h3 style="margin-top:18px;font-size:15px">③ 转介绍新线索</h3><div id="refLeadList"></div></section></div>'+
+ '<section class="card" style="margin-top:13px"><h3>④ 介绍奖励发放记录（演示数据）</h3><p class="sub">奖励是课时不是现金，成本可控，老家长也乐意要。报名确认后自动生成发放记录：</p><div id="refRewardList"></div></section>';
+}
+function initReferral(){
+ animateBars($("#view-referral"));
+ function renderRewards(){
+  $("#refRewardList").innerHTML=refRewards.map(function(r){
+   return '<div class="lead"><div class="who"><b>'+r.who+'</b><small>'+r.what+' · '+r.reward+'</small></div>'+
+    '<span class="st'+(r.state==="已发放"?" done":" warnst")+'">'+r.state+'</span></div>'}).join("");
+ }
+ function renderRefLeads(){
+  $("#refLeadList").innerHTML=refLeads.map(function(l,i){
+   return '<div class="lead"><div class="who"><b>'+esc(l.name)+'</b><small>'+esc(l.info)+'</small></div>'+
+    '<span class="st'+(l.st===2?" done":"")+'">'+REF_ST[l.st]+'</span>'+
+    (l.st<2?'<button class="btn sm ghost" data-ref="'+i+'">推进到「'+REF_ST[l.st+1]+'」</button>':'<span style="font-size:12.5px;color:var(--ok);font-weight:700">奖励已触发 ✓</span>')+'</div>'}).join("");
+  $$("#refLeadList [data-ref]").forEach(function(b){b.onclick=function(){
+   var l=refLeads[+b.getAttribute("data-ref")];l.st++;
+   if(l.st===1)funnel.trial++;
+   if(l.st===2){funnel.enroll++;
+    refRewards.unshift({who:l.info.split("·")[1].trim().replace("介绍",""),what:"介绍"+l.name.replace("妈妈","").replace("爸爸","")+"报名成功",reward:"赠送 2 节课时",state:"已发放"});
+    renderRewards();}
+   renderRefLeads();renderLeads();renderFunnel();
+   toast(l.name+" 已更新为「"+REF_ST[l.st]+"」");
+  }});
+ }
+ renderRewards();renderRefLeads();
+ $("#copyCode").onclick=function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("XM2026").then(function(){toast("介绍码 XM2026 已复制")},function(){toast("复制失败，请手动记下 XM2026")})}
+  else toast("介绍码：XM2026");
+ };
+ $("#simRef").onclick=function(){
+  if(refCount>=REF_POOL.length){toast("演示线索已用完，刷新页面可再试");return}
+  var p=REF_POOL[refCount++];
+  refLeads.unshift({name:p[0],info:p[1]+" · 刚扫介绍码",st:0});
+  leads.unshift({name:p[0],info:p[1]+" · 转介绍扫码",st:0});
+  funnel.scan++;
+  renderRefLeads();renderLeads();renderFunnel();
+  toast(p[0]+" 已进招生跟进名单（去课前招生模块能看到）");
+ };
+}
+
+/* ---------- assemble views ---------- */
+var VIEW_BUILDERS={
+ recruit:[viewRecruit,initRecruit],
+ exam:[viewExam,initExam],
+ hw:[viewHW,initHW],
+ cn:[function(m){return essayView(m,CN_CFG)},function(){initEssay(CN_CFG)}],
+ en:[function(m){return essayView(m,EN_CFG)},function(){initEssay(EN_CFG)}],
+ book:[viewBook,initBook],
+ radar:[viewRadar,initRadar],
+ chart:[viewChart,initChart],
+ renew:[viewRenew,initRenew],
+ ledger:[viewLedger,initLedger],
+ churn:[viewChurn,initChurn],
+ handover:[viewHandover,initHandover],
+ referral:[viewReferral,initReferral]
+};
+function modCard(m){
+ return '<button class="mod" data-go="'+m.id+'"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">'+ICONS[m.icon]+"</svg></span>"+
+ "<b>"+m.name+(m.badge?'<span class="badge">'+m.badge+"</span>":"")+"</b><span>"+m.desc+'</span><span class="go">进入演示 →</span></button>';
+}
+$("#modGrid").innerHTML=MODULES.filter(function(m){return !m.ops}).map(modCard).join("");
+$("#opsGrid").innerHTML=MODULES.filter(function(m){return m.ops}).map(modCard).join("");
+$("#moduleViews").innerHTML=MODULES.map(function(m){
+ return '<main class="view" id="view-'+m.id+'">'+VIEW_BUILDERS[m.id][0](m)+"</main>";
+}).join("");
+MODULES.forEach(function(m){VIEW_BUILDERS[m.id][1]()});
+
+function go(id){
+ $$(".view").forEach(function(v){v.classList.remove("on")});
+ var t=$("#view-"+id);if(t)t.classList.add("on");
+ window.scrollTo({top:0,behavior:"smooth"});
+ animateBars(t);
+ if(id==="ledger"){var g=$("#consumeGauge");if(g)g.style.width="76%"}
+}
+document.addEventListener("click",function(e){
+ var el=e.target.closest?e.target.closest("[data-go]"):null;
+ if(el)go(el.getAttribute("data-go"));
+});
+
+/* ---------- home calculator ---------- */
+function calc(){
+ var n=+$("#clsRange").value;
+ var manual=Math.round(n*1.33),sys=Math.round(3+n*0.17);
+ $("#clsN").textContent=n;
+ $("#manualT").textContent="约 "+manual+" 分钟";
+ $("#sysT").textContent="约 "+sys+" 分钟";
+ $("#manualBar").style.width="100%";
+ $("#sysBar").style.width=Math.max(8,Math.round(sys/manual*100))+"%";
+ $("#saveOnce").textContent=(manual-sys)+" 分钟";
+ $("#saveWeek").textContent=((manual-sys)*5/60).toFixed(1)+" 小时";
+ $("#capacity").textContent="约 "+Math.round(n*1.7)+" 人";
+}
+$("#clsRange").addEventListener("input",calc);calc();
+
+/* ---------- home seat occupancy ---------- */
+(function(){
+ var seats=[["周三晚托 A 班",26,30],["周五晚托 B 班",18,30],["周六数学 C 班",28,32],["周日数学 D 班",22,30]];
+ $("#seatBox").innerHTML=seats.map(function(s){
+  var pct=Math.round(s[1]/s[2]*100),cls=pct<70?"mid":(pct<85?"":"good");
+  return '<div class="seat-row"><span>'+s[0]+(pct<70?' <span class="badge">待填满</span>':"")+'</span>'+
+   '<div class="bar"><i class="'+cls+'" data-w="'+pct+'"></i></div>'+
+   '<span class="val">'+s[1]+"/"+s[2]+" · "+pct+"%</span></div>"}).join("");
+ animateBars($("#seatBox"));
+})();
+
+/* ---------- FAQ accordion (single-open) ---------- */
+$$("#faqList .faq-q").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  var item=btn.parentNode,wasOpen=item.classList.contains("open");
+  $$("#faqList .faq-item").forEach(function(it){
+   it.classList.remove("open");
+   $(".faq-q",it).setAttribute("aria-expanded","false");
+  });
+  if(!wasOpen){item.classList.add("open");btn.setAttribute("aria-expanded","true")}
+ });
+});
 </script>
 </body>
 </html>
